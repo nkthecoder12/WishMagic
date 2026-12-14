@@ -8,7 +8,7 @@ export default function Dashboard() {
   const [token, set] = useState(""),
     [result, load] = useState<Results>(),
     [error, err] = useState("");
-  async function request(remove = "") {
+  async function request(remove = "", dismiss = "") {
     if (remove && !confirm("Permanently remove this wish?")) return;
     try {
       const r = await fetch("/api/admin", {
@@ -17,7 +17,7 @@ export default function Dashboard() {
           Authorization: "Bearer " + token,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ remove }),
+        body: JSON.stringify({ remove, dismiss }),
       });
       if (!r.ok) throw Error();
       load(await r.json());
@@ -146,6 +146,9 @@ export default function Dashboard() {
               >
                 {r.id} ({r.reports})
               </a>
+              <button onClick={() => request("", r.id)}>
+                Dismiss reviewed reports
+              </button>
               <button onClick={() => request(r.id)}>Remove</button>
             </div>
           ))}

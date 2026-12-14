@@ -1,0 +1,29 @@
+{
+  "version": "13.8.0",
+  "mode": "mobile",
+  "throttle": "simulate",
+  "scores": {
+    "performance": 0.95,
+    "accessibility": 1,
+    "seo": 1
+  },
+  "metrics": {
+    "largest-contentful-paint": 2687.9588000000003,
+    "cumulative-layout-shift": 0.01159825538830874,
+    "total-blocking-time": 77.99999999999977,
+    "total-byte-weight": 495588,
+    "first-contentful-paint": 1749.4588
+  },
+  "javascriptBytes": 157093,
+  "underperforming": [
+    "largest-contentful-paint",
+    "max-potential-fid",
+    "unsized-images",
+    "unused-javascript",
+    "image-delivery-insight",
+    "legacy-javascript-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+  ],
+  "warnings": []
+}

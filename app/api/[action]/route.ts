@@ -9,15 +9,8 @@ import {
   save,
   stats,
 } from "../../../lib/store";
-const field = (n: number) =>
-  z
-    .string()
-    .trim()
-    .max(n)
-    .refine(
-      (s) =>
-        !/[<>\u0000-\u0008\u000b-\u001f\u202a-\u202e]|https?:|www\./iu.test(s),
-    );
+import { acceptable } from "../../../lib/safety";
+const field = (n: number) => z.string().trim().max(n).refine(acceptable);
 const festival = z.enum(["christmas", "new-year"]);
 const wish = z.strictObject({
   sender: field(48).refine((s) => /[\p{L}\p{N}]/u.test(s)),
@@ -62,7 +55,8 @@ export async function POST(
   if (!["event", "create", "report", "admin"].includes(action))
     return fail("Unknown request", 404);
   if (
-    !req.headers.get("content-type")?.startsWith("application/json") ||
+    req.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !==
+      "application/json" ||
     req.headers.get("sec-fetch-site") === "cross-site" ||
     (req.headers.get("origin") &&
       ![
@@ -71,6 +65,8 @@ export async function POST(
       ].includes(req.headers.get("origin")!))
   )
     return fail("Invalid origin", 403);
+  if (Number(req.headers.get("content-length")) > 4096)
+    return fail("Too long", 413);
   try {
     if (
       !(await limit(
@@ -106,8 +102,19 @@ export async function POST(
         )
       )
         return fail("Access denied", 401);
-      if (data?.remove && goodId(data.remove))
-        await moderate(data.remove, true);
+      const command = z
+        .strictObject({
+          remove: z.string().optional(),
+          dismiss: z.string().optional(),
+        })
+        .safeParse(data);
+      if (!command.success || (data.remove && data.dismiss))
+        return fail("Invalid command");
+      const target = data.remove || data.dismiss;
+      if (target) {
+        if (!goodId(target)) return fail("Invalid ID");
+        await moderate(target, data.remove ? "remove" : "dismiss");
+      }
       return Response.json(await stats(), {
         headers: { "Cache-Control": "private, no-store" },
       });
@@ -116,7 +123,7 @@ export async function POST(
       const result = wish.safeParse(data);
       if (!result.success)
         return fail(
-          "Check your name and message. Links, markup and control characters are not allowed.",
+          "Check your name and message. Use a name and a respectful greeting without links, threats, spam or markup.",
         );
       const id = randomBytes(16).toString("hex");
       await save(id, result.data);
@@ -125,7 +132,10 @@ export async function POST(
       });
     }
     if (action === "report") {
-      if (typeof data?.id !== "string" || !goodId(data.id))
+      if (
+        !z.strictObject({ id: z.string().refine(goodId) }).safeParse(data)
+          .success
+      )
         return fail("Invalid request");
       await moderate(data.id);
     }

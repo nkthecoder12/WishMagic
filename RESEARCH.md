@@ -2,7 +2,7 @@
 
 The [Awwwards archive on Resn’s interactive launch](https://assets.awwwards.com/awards/gallery/2020/10/resn-vanmoof.pdf), [Codrops’ interactive Christmas tree](https://tympanus.net/codrops/hub/author/ksenia/), [GSAP showcase](https://gsap.com/showcase/) and [Rive’s character interaction examples](https://rive.app/use-cases/character-animation) informed the decision to lead with a scene that reacts to the visitor. Awwwards’ live Christmas gallery was inaccessible during research. The scene uses a separate hand, body, package, ribbon and lid. No third-party character rig or WebGL download is needed.
 
-[DesiWish](https://desiwish.in/) shows how short a name-to-WhatsApp flow can be. WishMagic adds an editable multilingual preview, optional sender disclosure, a link anyone can open and a separate image export. Opening a gift never requires sharing.
+[DesiWish](https://desiwish.in/) shows how short a name-to-WhatsApp flow can be. FestMagic adds an editable multilingual preview, optional sender disclosure, a link anyone can open and a separate image export. Opening a gift never requires sharing.
 
 ## Implementation references
 

@@ -28,11 +28,13 @@ try {
     if (server.exitCode !== null) throw Error("server unavailable");
     try {
       if ((await fetch(base)).ok) break;
-    } catch {}
+    } catch {
+      /* waiting for local startup */
+    }
     await new Promise((r) => setTimeout(r, 350));
   }
   assert.equal((await fetch(base)).status, 200);
-  fs.mkdirSync("screenshots", { recursive: true });
+  fs.mkdirSync("audit/qa", { recursive: true });
   b = await chromium.launch({
     channel: process.env.BROWSER_CHANNEL || "chrome",
   });
@@ -70,7 +72,7 @@ try {
   const shot = async (name) => {
     await p.waitForTimeout(400);
     await p.screenshot({
-      path: "screenshots/" + name + ".png",
+      path: "audit/qa/" + name + ".png",
       fullPage: true,
     });
   };
@@ -86,10 +88,37 @@ try {
   await p.goto("/christmas");
   await p.locator(".hero").waitFor();
   await p.waitForTimeout(1600);
+  assert.equal(
+    await p.locator(".particles").getAttribute("data-renderer"),
+    "worker",
+  );
+  await p.waitForFunction(
+    () => document.querySelector(".particles canvas")?.width === innerWidth,
+    {},
+    { timeout: 15000 },
+  );
+  assert(
+    await p
+      .locator(".particles canvas")
+      .evaluate((c) => c.width === innerWidth),
+  );
+  const fallback = await b.newPage();
+  listen(fallback);
+  await fallback.addInitScript(() => {
+    Object.defineProperty(
+      HTMLCanvasElement.prototype,
+      "transferControlToOffscreen",
+      { value: undefined },
+    );
+  });
+  await fallback.goto(base + "/new-year");
+  await fallback.locator('[data-renderer="main"] canvas').waitFor();
+  await fallback.close();
+  console.log("Particle worker and main-thread fallback passed");
   assert(
     await p.locator(".hand").evaluate((e) => e.getAnimations().length > 0),
   );
-  for (const width of [1440, 768, 414, 390, 375, 360, 320]) {
+  for (const width of [1440, 1024, 768, 414, 390, 375, 360, 320]) {
     await p.setViewportSize({
       width,
       height:
@@ -127,6 +156,7 @@ try {
       p.waitForEvent("download"),
       p.getByText(label).click(),
     ]);
+    assert.match(d.suggestedFilename(), /^FestMagic-/);
     assert.equal((await sharp(await d.path()).metadata()).height, h);
   }
   await p.keyboard.press("Escape");
@@ -141,7 +171,7 @@ try {
   assert.match(await p.innerText(".preview"), /क्रिसमस/);
   await widthOK();
   await shot("creator");
-  await p.getByText("Create & share").click();
+  await p.getByRole("button", { name: "Create & share", exact: true }).click();
   const link = await p.getByLabel("Greeting link").inputValue();
   assert.match(link, /wish\/christmas\/[0-9a-f]{32}$/);
   const id = link.split("/").pop();
@@ -241,7 +271,7 @@ try {
   const og = await req.get("/og/christmas");
   assert.equal(og.status(), 200);
   assert((await og.body()).length > 120000);
-  fs.writeFileSync("screenshots/og.png", await og.body());
+  fs.writeFileSync("audit/qa/og.png", await og.body());
   console.log("Retrieval, metadata, moderation and validation passed");
   const dev = await c.newCDPSession(p);
   await dev.send("Network.enable");
@@ -271,4 +301,5 @@ try {
 } finally {
   await b?.close();
   server.kill();
+  if (fs.existsSync(".local-qa.json")) fs.unlinkSync(".local-qa.json");
 }

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { particles, type Scene } from "../lib/particles";
 export function Effects({
   night,
   burst,
@@ -9,123 +10,101 @@ export function Effects({
   burst: boolean;
   gold: boolean;
 }) {
-  const ref = useRef<HTMLCanvasElement>(null);
+  const host = useRef<HTMLDivElement>(null);
+  const refresh = useRef<(burst?: boolean) => void>(() => {});
+  const current = useRef({ night, gold });
   useEffect(() => {
-    const c = ref.current!,
-      ctx = c.getContext("2d");
-    if (!ctx) return;
+    const container = host.current!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    let w = 0,
-      h = 0,
-      frame = 0,
-      last = 0,
-      fire = 0;
-    function size() {
-      w = c.width = innerWidth;
-      h = c.height = innerHeight;
+    let canvas: HTMLCanvasElement,
+      worker: Worker | undefined,
+      fallback: ReturnType<typeof particles> | undefined;
+    let visible = true,
+      disposed = false,
+      failed = false,
+      animation = 0;
+    function makeCanvas() {
+      const el = document.createElement("canvas");
+      container.replaceChildren(el);
+      return el;
     }
-    size();
-    const low = innerWidth < 700 || navigator.hardwareConcurrency <= 4;
-    const rand = Math.random;
-    const snow = Array.from({ length: low ? 58 : 170 }, () => ({
-      x: rand() * w,
-      y: rand() * h,
-      z: rand(),
-      t: rand() * 6,
-    }));
-    const sparks: {
-      x: number;
-      y: number;
-      dx: number;
-      dy: number;
-      life: number;
-      color: string;
-    }[] = [];
-    function explode(x: number, y: number, confetti = false) {
-      let color = gold || rand() < 0.5 ? "#ffc759" : "#eda9ff";
-      for (let i = 0; i < (low ? 46 : 95); i++) {
-        const a = rand() * Math.PI * 2,
-          v = (1 + rand() * 3) * (confetti ? 1.9 : 1);
-        sparks.push({
-          x,
-          y,
-          dx: Math.cos(a) * v,
-          dy: Math.sin(a) * v - (confetti ? 3 : 0),
-          life: 1,
-          color: confetti
-            ? ["#ffd870", "#ff4567", "#fff", "#4fffe2"][i % 4]
-            : color,
-        });
-      }
-    }
-    const box = document.querySelector(".parcel")?.getBoundingClientRect();
-    if (burst && box)
-      explode(box.x + box.width / 2, box.y + box.height / 2, true);
-    function draw(t: number) {
-      frame = requestAnimationFrame(draw);
-      if (t - last < (low ? 31 : 15)) return;
-      const d = Math.min(2.5, (t - last) / 16.67);
-      last = t;
-      ctx!.clearRect(0, 0, w, h);
-      for (const p of snow) {
-        p.y += d * (0.16 + p.z * 0.7) * (night ? -1 : 1);
-        p.x += Math.sin(t / 1400 + p.t) * 0.3 * d;
-        if (p.y > h || p.y < 0) {
-          p.y = night ? h : 0;
-          p.x = rand() * w;
+    function render(pop = false) {
+      if (disposed || failed) return;
+      const active = visible && !document.hidden && !reduce.matches;
+      if (!active && !worker && !fallback) return;
+      const rect =
+        pop && document.querySelector(".parcel")?.getBoundingClientRect();
+      const scene: Scene = {
+        ...current.current,
+        low: innerWidth < 700 || navigator.hardwareConcurrency <= 4,
+        width: Math.max(1, innerWidth),
+        height: Math.max(1, innerHeight),
+        active,
+        burst: rect
+          ? [rect.x + rect.width / 2, rect.y + rect.height / 2]
+          : undefined,
+      };
+      if (worker) return worker.postMessage({ scene });
+      if (fallback) return fallback.update(scene);
+      function local() {
+        worker?.terminate();
+        worker = undefined;
+        if (disposed) return;
+        canvas = makeCanvas();
+        try {
+          fallback = particles(canvas, scene);
+          container.dataset.renderer = "main";
+        } catch {
+          failed = true;
         }
-        ctx!.globalAlpha = 0.52 + 0.34 * Math.sin(t * 0.0016 + p.t);
-        ctx!.fillStyle = gold ? "#ffd049" : night ? "#ffe18d" : "white";
-        ctx!.beginPath();
-        ctx!.arc(p.x, p.y, 0.45 + p.z ** 4 * (low ? 2 : 3), 0, 7);
-        ctx!.fill();
       }
-      if (night && t > fire) {
-        explode(
-          (rand() < 0.5 ? 0.16 : 0.84) * w + rand() * 60 - 30,
-          h * (0.15 + rand() * 0.35),
+      canvas = makeCanvas();
+      if (typeof Worker === "undefined" || !canvas.transferControlToOffscreen)
+        return local();
+      try {
+        worker = new Worker(
+          new URL("../lib/particles.worker.ts", import.meta.url),
+          { type: "module" },
         );
-        fire = t + (gold ? 750 : 1150);
-      }
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const p = sparks[i];
-        p.life -= 0.012 * d;
-        if (p.life < 0) {
-          sparks.splice(i, 1);
-          continue;
-        }
-        p.x += p.dx * d;
-        p.y += p.dy * d;
-        p.dy += (night ? 0.028 : 0.14) * d;
-        p.dx *= 0.987;
-        ctx!.globalAlpha = p.life;
-        ctx!.fillStyle = p.color;
-        ctx!.fillRect(
-          p.x,
-          p.y,
-          night ? 2 : 5,
-          night ? 3 : 8 * Math.cos(p.life * 15),
-        );
+        worker.onerror = () => local();
+        const surface = canvas.transferControlToOffscreen();
+        worker.postMessage({ surface, scene }, [surface]);
+        container.dataset.renderer = "worker";
+      } catch {
+        local();
       }
     }
-    function play() {
-      cancelAnimationFrame(frame);
-      ctx!.clearRect(0, 0, w, h);
-      if (!document.hidden && !reduce.matches)
-        frame = requestAnimationFrame(draw);
-    }
-    play();
-    addEventListener("resize", size);
-    document.addEventListener("visibilitychange", play);
-    reduce.addEventListener("change", play);
+    refresh.current = render;
+    const sync = () => render();
+    const observer =
+      typeof IntersectionObserver === "undefined"
+        ? null
+        : new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            sync();
+          });
+    observer?.observe(container);
+    if (!observer) animation = requestAnimationFrame(sync);
+    addEventListener("resize", sync);
+    document.addEventListener("visibilitychange", sync);
+    reduce.addEventListener("change", sync);
     return () => {
-      cancelAnimationFrame(frame);
-      removeEventListener("resize", size);
-      document.removeEventListener("visibilitychange", play);
-      reduce.removeEventListener("change", play);
+      disposed = true;
+      cancelAnimationFrame(animation);
+      observer?.disconnect();
+      worker?.terminate();
+      fallback?.stop();
+      container.replaceChildren();
+      removeEventListener("resize", sync);
+      document.removeEventListener("visibilitychange", sync);
+      reduce.removeEventListener("change", sync);
     };
-  }, [night, burst, gold]);
-  return <canvas ref={ref} aria-hidden="true" />;
+  }, []);
+  useEffect(() => {
+    current.current = { night, gold };
+    if (burst || host.current?.firstChild) refresh.current(burst);
+  }, [night, gold, burst]);
+  return <div className="particles" ref={host} aria-hidden="true" />;
 }
 export function music() {
   const a = new AudioContext();

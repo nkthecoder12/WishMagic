@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { festivals, validFestival } from "../../../lib/festivals";
-import { getWish } from "../../../lib/store";
+import { getWish, goodId, limit } from "../../../lib/store";
 import sharp from "sharp";
 async function image(key: string) {
   return (
@@ -13,6 +13,7 @@ async function image(key: string) {
     ).toString("base64")
   );
 }
+const generic = new Map<string, Promise<ArrayBuffer>>();
 export async function GET(
   req: Request,
   { params }: { params: Promise<{ festival: string }> },
@@ -21,12 +22,48 @@ export async function GET(
   if (!validFestival(festival)) return new Response(null, { status: 404 });
   const f = festivals[festival],
     id = new URL(req.url).searchParams.get("id");
-  const [bg, santa, w] = await Promise.all([
+  if (id !== null) {
+    if (!goodId(id)) return new Response(null, { status: 404 });
+    try {
+      if (!(await limit(req, "preview", 40)))
+        return new Response(null, {
+          status: 429,
+          headers: { "Retry-After": "60" },
+        });
+      const w = await getWish(id);
+      if (!w || w.festival !== festival)
+        return new Response(null, { status: 404 });
+      if (w.publicSender) return await render(f, w.sender);
+    } catch {
+      return new Response(null, { status: 503 });
+    }
+  }
+  try {
+    if (!generic.has(festival))
+      generic.set(
+        festival,
+        render(f, "").then((r) => r.arrayBuffer()),
+      );
+    return new Response(await generic.get(festival), {
+      headers: {
+        "Content-Type": "image/png",
+        "Cache-Control": id ? "private, no-store" : "public, max-age=86400",
+        "X-Robots-Tag": "noindex",
+      },
+    });
+  } catch {
+    generic.delete(festival);
+    return new Response(null, { status: 503 });
+  }
+}
+async function render(
+  f: (typeof festivals)[keyof typeof festivals],
+  sender: string,
+) {
+  const [bg, santa] = await Promise.all([
     image(f.background),
     f.character ? image(f.character) : null,
-    id ? getWish(id) : null,
   ]);
-  const sender = w?.publicSender && w.festival === festival ? w.sender : "";
   const fonts = await Promise.all(
     ["en", "ta", "hi"].map(async (name) => ({
       name,
@@ -69,7 +106,7 @@ export async function GET(
           textAlign: "center",
         }}
       >
-        <div style={{ fontSize: 36 }}>WishMagic</div>
+        <div style={{ fontSize: 36 }}>FestMagic</div>
         <div
           style={{
             fontSize: 112,
@@ -99,7 +136,8 @@ export async function GET(
       height: 630,
       fonts,
       headers: {
-        "Cache-Control": id ? "private, no-store" : "public, max-age=86400",
+        "X-Robots-Tag": "noindex",
+        "Cache-Control": sender ? "private, no-store" : "public, max-age=86400",
       },
     },
   );

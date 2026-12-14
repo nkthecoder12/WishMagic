@@ -77,10 +77,10 @@ async function card(w: Wish, vertical: boolean) {
   }
   ctx.font = '600 48px "Cormorant Garamond"';
   ctx.fillStyle = "#ffdc8b";
-  ctx.fillText("✦ WishMagic", 540, h - 64);
+  ctx.fillText("✦ FestMagic", 540, h - 64);
   const link = document.createElement("a");
   link.href = canvas.toDataURL();
-  link.download = "WishMagic-" + (vertical ? "story" : "card") + ".png";
+  link.download = "FestMagic-" + (vertical ? "story" : "card") + ".png";
   link.click();
 }
 export default function Share({
@@ -140,7 +140,7 @@ export default function Share({
     }
   }
   return (
-    <dialog ref={ref} onClose={close}>
+    <dialog aria-label="Share this wish" ref={ref} onClose={close}>
       <button className="close" aria-label="Close" onClick={close}>
         <X />
       </button>

@@ -13,7 +13,7 @@ export const pages: Record<string, Page> = {
   templates: {
     title: "Find the right words",
     intro:
-      "Choose a festival and a tone. Each line opens in the creator so you can add a name, edit the wording and preview it before you send.",
+      "Start with a short greeting below or explore a full collection. Select a line to open it in the creator. Change the words, add a name and check the preview before sharing.",
   },
   "christmas-wishes": {
     title: "Merry Christmas wishes for 2026",
@@ -33,6 +33,8 @@ export const pages: Record<string, Page> = {
       "A good friendship note sounds like the middle of a conversation. Pick up an old thread, add a shared joke or suggest the next time you’ll meet.",
     group: "Friends",
     examples: [
+      "When I hear the first Christmas song in a shop, I still look around for you to make that face. Miss you, old friend.",
+      "You made room for me at your table when I was new here. There’s a place at mine for you this Christmas.",
       "Our December tradition seems to be saying we’ll meet soon. This year I’m bringing cake on the 26th. Are you in?",
       "Across all these miles, I still know exactly how you laugh. Merry Christmas, my oldest friend.",
       "Thanks for picking up on the hard days too. I hope Christmas is gentle with you this year.",
@@ -50,6 +52,8 @@ export const pages: Record<string, Page> = {
       "Think of a moment everyone at home would recognise. A familiar smell, a seat at the table or a line from an old song can bring the whole room back.",
     group: "Family",
     examples: [
+      "To everyone celebrating in a different city, let’s open one present together on a call. I’ll wait for you.",
+      "Grandma, I tried your cake recipe. The kitchen smells like home, even if the icing needs another year of practice.",
       "Save me a corner piece of the plum cake. I’m sending all my love until I can be there to ask in person.",
       "To the cousins who turned every family photo into an adventure, let’s keep the tradition going.",
       "I miss the way we used to count the stars in the windows on the way home. Christmas always brings me back to you.",
@@ -69,7 +73,11 @@ export const pages: Record<string, Page> = {
     list: true,
     sections: [
       [
-        "மரியாதையுடன் எழுத",
+        "தொலைவில் இருக்கும் உறவுகளுக்கு",
+        "“இந்த முறையும் வாசலில் நீ கட்டிய நட்சத்திரத்தைத்தான் தொங்கவிட்டிருக்கிறோம். மாலையில் அழைக்கிறேன். சேர்ந்து விளக்கேற்றலாம்!” என்று ஒரு பழைய நினைவோடு இந்த ஆண்டுக்கான திட்டத்தையும் சேர்த்து எழுதலாம்.",
+      ],
+      [
+        "வாழ்த்தை எப்படி முடிப்பது?",
         "பெரியவர்களுக்கு எழுதும்போது “உங்கள்” என்றும் நெருங்கிய நண்பருக்கு “உன்” என்றும் தொடங்கலாம். இறுதியில் அடுத்த சந்திப்பைப் பற்றி ஒரு வரி சேர்க்கலாம்.",
       ],
     ],
@@ -81,6 +89,10 @@ export const pages: Record<string, Page> = {
     lang: "hi",
     list: true,
     sections: [
+      [
+        "दूर रह रहे किसी अपने के लिए",
+        "“आज खिड़की में वही कागज़ वाला तारा लगाया जो हमने साथ बनाया था। शाम को वीडियो कॉल पर तुम्हें दिखाऊँ?” ऐसे छोटे से सवाल से बातचीत फिर शुरू हो सकती है।",
+      ],
       [
         "अपना संदेश कैसे लिखें",
         "बड़ों के लिए “आप” और दोस्तों के लिए अपनी रोज़ की बोली चुनें। आख़िर में मिलने की कोई छोटी सी योजना जोड़ दें।",
@@ -148,91 +160,131 @@ export const pages: Record<string, Page> = {
       "Count down to midnight on 1 January in your device’s time zone. Friends abroad will see the time remaining where they are.",
     sections: [
       [
+        "Whose midnight counts?",
+        "The timer uses the date and time zone on this device. For a friend in another city, add their city to your phone’s world clock and send the link when their clock reaches midnight. Check your automatic time settings if the countdown seems wrong.",
+      ],
+      [
         "Before the last minute",
         "Write your greeting early and keep the link ready. If you’re gathering together, ask everyone for a favourite moment from 2026 before the countdown begins.",
       ],
     ],
   },
   festivals: {
-    title: "Upcoming festivals",
+    title: "Festival calendar for winter 2026–27",
     intro:
-      "Christmas on 25 December 2026 and New Year’s Day on 1 January 2027 are our first two celebrations. Explore both below.",
+      "Plan two messages a week apart. Save a Christmas invitation for Friday, 25 December 2026 and a New Year note for Friday, 1 January 2027.",
     sections: [
       [
-        "Looking ahead",
-        "We’re planning greetings for Pongal, Diwali, Holi, Ramadan and Valentine’s Day, along with birthdays and anniversaries.",
+        "25 December · Christmas",
+        "For a gathering, send the invitation a few days ahead. Include the local start time and ask guests to reply directly. Keep private addresses out of a greeting that might be forwarded.",
+      ],
+      [
+        "1 January · New Year’s Day",
+        "For friends across time zones, decide whether to send at their midnight or over breakfast. Save a vertical card if you expect a patchy connection when the clock turns.",
       ],
     ],
   },
   about: {
-    title: "About WishMagic",
+    title: "About FestMagic",
     intro:
-      "WishMagic turns a few words into a small celebration you can send by link. We write each set of wishes around a relationship, from the friend you miss to the team that got you through December.",
+      "FestMagic is a free greeting maker hosted at festmagic.netlify.app. It’s for anyone who wants to send a personal holiday note, including families who share a language but live far apart.",
     sections: [
       [
-        "How it works",
-        "Choose Christmas or New Year, type your name and preview the message. Change any words that feel unlike you. The recipient can read it without installing anything or signing up.",
+        "Why a greeting you can open?",
+        "An ordinary chat can move quickly. Opening a present or watching the fireworks gives one message a moment of its own. Visitors can skip straight to sharing. Music is optional.",
       ],
       [
-        "Our approach",
-        "We use original illustrations, optional synthesized music and lightweight motion. We welcome corrections to the English, Tamil and Hindi wording through our contact page.",
+        "From an idea to a link",
+        "Choose Christmas or New Year, enter a sender name and pick English, Tamil or Hindi. The recipient and custom note are optional. Preview the words, then save a link or download a square or vertical image. Reading a greeting requires no account.",
+      ],
+      [
+        "How the library works",
+        "The site offers original examples organized by relationship and occasion. The suggestions are fixed texts. Changing a language selects a different suggestion and leaves anything you typed alone. Original generated illustrations, animated layers and synthesized bells bring the scenes to life.",
+      ],
+      [
+        "Safety and feedback",
+        "A sender’s words belong to their greeting. We keep them out of the public library. Automated checks can miss harmful wording. The greeting menu lets readers flag a link for administrator review and possible removal. Use Contact to suggest a translation correction, request removal or ask about privacy.",
       ],
     ],
   },
   contact: {
-    title: "Contact WishMagic",
+    title: "Contact FestMagic",
     intro:
-      "For a greeting that feels unsafe, open its menu and choose Report this wish. Reports flag the greeting for administrator review.",
+      "Use this page for privacy questions, removal requests, wording corrections and problems opening a greeting.",
     sections: [
       [
-        "Removal requests",
-        "Include the greeting link and a short explanation. Avoid sending the message itself or sensitive personal information.",
+        "Report an unwanted greeting",
+        "Open the greeting, choose Menu and select Report this wish. A successful report adds a flag for the administrator. Reporting does not delete a greeting or send a reply. Avoid forwarding harmful material.",
       ],
       [
-        "Suggestions and accessibility",
-        "Tell us the page, device and what you were trying to do. For wording corrections, include the language and the line you’d change.",
+        "Request removal or ask about your data",
+        "Send the link or the final 32 characters of its address privately to the operator. State whether you want removal or have a privacy question. Do not include the message itself, passwords, identity documents or payment information.",
+      ],
+      [
+        "Report a technical or language problem",
+        "Include the public page, the language and what you expected to happen. A device and browser name can help reproduce a display issue. Crop any personal details out of screenshots.",
       ],
     ],
   },
   privacy: {
     title: "Privacy and cookie choices",
     intro:
-      "Greetings are unlisted. Anyone who gets a link can read and forward it. Avoid confidential information. Links expire after 180 days. Copies, screenshots and cached social previews may last longer.",
+      "FestMagic provides unlisted greetings. Anyone with the link can read and forward the greeting without signing in. Avoid confidential information and get permission before using someone else’s details.",
     sections: [
       [
-        "What we store",
-        "We store your greeting fields, random link ID, timestamps and report count. Reported links are available to administrators for review. Your sender name appears in the social image only if you opt in. Contact us to request removal.",
+        "What gets saved",
+        "Creating a greeting saves the sender name, optional recipient and message, language, festival, relationship, animation choice and preview preference. The database also holds a random identifier, creation and expiry times and a count of reports. An administrator can review flagged links. We don’t ask for an account or a contact list.",
       ],
       [
-        "Site operation",
-        "Hosting and database providers process requests to deliver the site. Hosting logs may include IP addresses and paths. Our abuse controls use a keyed digest of the network address in short-lived counters. A session flag helps identify when a recipient creates a greeting.",
+        "Links, pictures and previews",
+        "We ask search engines to leave individual greetings out of results. That does not control who has a copy. Link previews omit the recipient and message. They may include the sender in the image if the sender allows it. Sharing services receive a link when you use them. QR codes encode that link. Downloaded pictures include the visible text and are created in your browser.",
       ],
       [
-        "Optional measurement",
-        "Measurement is off by default. If enabled, we count actions by festival, language and broad referral type for up to 90 days. Google Analytics, when configured, may set cookies and process device and interaction data. We omit names, message text and wish identifiers from event fields. Change your choice below and clear existing cookies through your browser.",
+        "Storage, expiry and removal",
+        "Supabase PostgreSQL stores greeting records. A greeting stops opening after 180 days or earlier if removed. A scheduled database cleanup is designed to purge expired rows daily. Backup, hosting log and social cache retention can differ. A deletion cannot recall downloaded pictures or copies made elsewhere. Use Contact for a request and include the link privately.",
       ],
       [
-        "Advertising and sharing",
-        "Ads are off by default. Where enabled on editorial content, Google and its partners may use cookies and device information subject to your advertising choices in the consent platform. Sharing services receive the link when you use them. Downloaded cards contain the visible greeting.",
+        "Hosting and abuse prevention",
+        "Netlify delivers pages and runs server functions. Hosting and database providers may process network addresses, request paths, device information and timestamps for operation and security. Paths may contain greeting IDs. The application uses a secret-keyed network address digest that changes each minute for request limits. The daily cleanup targets counters older than one hour. Provider logs are separate.",
+      ],
+      [
+        "Your measurement choice",
+        "Optional measurement is off by default. This browser saves your choice in local storage until changed or cleared. With permission a session flag in this tab helps count when a recipient creates a greeting. First-party totals include actions, festival, language and broad referral category. Reports use a 90-day window. The cleanup job removes older totals. These events exclude names, wish identifiers and message text.",
+      ],
+      [
+        "Analytics and cookies",
+        "The greeting works without analytics cookies. If Google Analytics is enabled in future and you allow measurement, Google may process interaction and device data and use cookies on public pages. The creator and personal greeting screens exclude its tag. You can withdraw below and clear existing cookies using your browser settings.",
+      ],
+      [
+        "Advertising choices",
+        "Advertising is off at present. If activated on selected articles, Google and its partners may store or read cookies and device identifiers for delivery, measurement, fraud prevention and, with the required consent, personalized ads based on visits to this and other sites. Advertising permission will be separate from this page’s optional measurement control. You can manage Google personalization through My Ad Center and use the advertising consent controls when available.",
+      ],
+      [
+        "Questions and requests",
+        "Use Contact to ask about access, correction or deletion. A request sent by email includes your reply address and whatever details you supply. Share only what is needed to identify the issue.",
       ],
     ],
   },
   terms: {
     title: "Terms and conditions",
     intro:
-      "Use WishMagic for lawful personal greetings. Send only to people who would welcome the message. You remain responsible for the text and names you submit.",
+      "Use FestMagic for personal greetings that the recipient would welcome. These terms cover creating, reading, downloading and sharing greetings.",
     sections: [
       [
-        "Respect others",
-        "Do not send harassment, impersonation, spam, unlawful content or private information without permission. We can remove abusive greetings and limit repeated requests.",
+        "Respect people and their privacy",
+        "Only submit names and text you have permission to use. Do not send threats, harassment, hate speech, sexually explicit material, impersonation, phishing, misleading offers, spam or unlawful content. Never use automation to flood the service, interfere with access or generate artificial traffic.",
       ],
       [
-        "Permission to deliver",
-        "You retain rights in your message and give us permission to store and display it to people with the link. You may share the resulting cards for personal use.",
+        "Your work and our artwork",
+        "You keep your rights in your original text. You give FestMagic permission to store, display and deliver your greeting to link holders, and to show the sender name in a preview if you choose. You may download and share the finished card for personal use. Respect the rights of others in messages, illustrations, fonts and software.",
       ],
       [
-        "Availability",
-        "Keep your own copy of anything important. Links are temporary and availability can change. Contact us about errors or requests to remove a greeting.",
+        "Access and sharing",
+        "Anyone with the link can view the greeting. Check the audience before forwarding it or posting a screenshot. Links expire after 180 days. A separate social service may keep a copy under its own terms. Read the privacy policy for storage details and choices.",
+      ],
+      [
+        "Moderation and availability",
+        "Use Report this wish in the greeting menu or Contact for a removal request. We may remove content or limit submissions to address abuse. Filters can make mistakes. Contact the operator if you believe a greeting was removed in error. Outages and hosting limits may interrupt access. Keep a personal copy of important messages.",
       ],
     ],
   },

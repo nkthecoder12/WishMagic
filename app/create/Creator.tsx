@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   blank,
   festivals,
@@ -13,8 +13,10 @@ import {
 } from "../../lib/festivals";
 import { Logo, MenuButton } from "../Nav";
 import { track, visit } from "../metrics";
-import Share from "../Share";
+import dynamic from "next/dynamic";
+const Share = dynamic(() => import("../Share"));
 export default function Creator({ local }: { local: boolean }) {
+  const suggested = useRef(false);
   const [w, set] = useState(blank()),
     [busy, wait] = useState(false),
     [error, err] = useState(""),
@@ -29,12 +31,16 @@ export default function Creator({ local }: { local: boolean }) {
     v.lang = lang === "ta" || lang === "hi" ? lang : "en";
     v.group = groups.find((g) => g === group) || "General";
     v.message = q.get("wish")?.slice(0, 350) || "";
+    suggested.current = !!v.message;
     set(v);
     visit(v.festival);
     track("creator", v.festival);
   }, []);
   function update(key: keyof Wish, value: string | boolean) {
-    set({ ...w, [key]: value });
+    if (key === "message") suggested.current = false;
+    const reset =
+      suggested.current && ["lang", "festival", "group"].includes(key);
+    set({ ...w, ...(reset ? { message: "" } : {}), [key]: value });
     save("");
     err("");
     if (key === "lang") track("language", w.festival, String(value));
@@ -69,7 +75,9 @@ export default function Creator({ local }: { local: boolean }) {
           track("converted", w.festival);
           sessionStorage.removeItem("received");
         }
-      } catch {}
+      } catch {
+        /* Tab storage may be unavailable. */
+      }
     } catch {
       err("Could not connect. Check your connection and try again.");
     } finally {
@@ -84,12 +92,13 @@ export default function Creator({ local }: { local: boolean }) {
       </header>
       <main className="maker">
         <form onSubmit={submit}>
-          <h2 className="text-4xl">Create your wish</h2>
+          <h1 className="creator-title">Create your wish</h1>
           <div className="fields">
             {(["sender", "recipient"] as const).map((k) => (
               <label key={k}>
                 {k === "sender" ? "Your name" : "To (optional)"}
                 <input
+                  disabled={busy}
                   required={k === "sender"}
                   maxLength={48}
                   value={w[k]}
@@ -123,6 +132,7 @@ export default function Creator({ local }: { local: boolean }) {
               <label key={k}>
                 {label}
                 <select
+                  disabled={busy}
                   value={w[k]}
                   onChange={(e) => update(k, e.target.value)}
                 >
@@ -138,6 +148,7 @@ export default function Creator({ local }: { local: boolean }) {
           <label>
             Personal message (optional)
             <textarea
+              disabled={busy}
               maxLength={350}
               rows={3}
               placeholder="Leave blank for the suggested wish"
@@ -148,6 +159,7 @@ export default function Creator({ local }: { local: boolean }) {
           <label className="flex items-center gap-2">
             <input
               type="checkbox"
+              disabled={busy}
               checked={w.publicSender}
               onChange={(e) => update("publicSender", e.target.checked)}
             />

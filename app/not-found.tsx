@@ -6,7 +6,7 @@ export default function Missing() {
         The address may be incomplete, or the greeting may have expired or been
         removed.
       </p>
-      <a href="/">Open WishMagic</a>
+      <a href="/">Open FestMagic</a>
       <a href="/create">Create a new wish</a>
     </main>
   );

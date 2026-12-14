@@ -112,3 +112,59 @@ footer {
     margin: 0 0 12px;
   }
 }
+.creator-title {
+  font: 600 2.35rem/1.15 var(--serif);
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+.paper a {
+  overflow-wrap: anywhere;
+  display: block;
+  padding-block: 10px;
+}
+.paper a.primary {
+  display: flex;
+}
+.paper h1:lang(ta),
+.paper h1:lang(hi),
+.letter h1:not(:lang(en)),
+.preview h2:not(:lang(en)),
+.paper h2:not(:lang(en)) {
+  line-height: 1.5;
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+}
+.paper .kicker {
+  font-size: 0.96rem;
+  color: #bad7ff;
+  letter-spacing: 0.03em;
+  margin: 2rem 0 -0.65rem;
+}
+.guide {
+  padding-top: 1.5rem;
+  margin-top: 0;
+}
+.guide h2 {
+  font-size: clamp(2rem, 4vw, 2.65rem);
+}
+.paper blockquote {
+  margin-bottom: 1.2rem;
+}
+.maker > * {
+  min-width: 0;
+}
+dialog {
+  max-height: 90svh;
+  overflow-y: auto;
+}
+@media (max-width: 380px) {
+  dialog {
+    padding: 22px 16px;
+  }
+  .links {
+    grid-template-columns: 1fr;
+  }
+  .maker input:not([type="checkbox"]),
+  .maker select {
+    padding-inline: 7px;
+  }
+}

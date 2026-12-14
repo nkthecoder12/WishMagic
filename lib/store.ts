@@ -1,3 +1,4 @@
+import { clientAddress } from "./safety";
 import postgres from "postgres";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createHmac } from "node:crypto";
@@ -27,6 +28,8 @@ type Store = {
 function dev<T>(fn: (s: Store) => T) {
   if (
     process.env.VERCEL ||
+    process.env.NETLIFY ||
+    process.env.WM_PROXY === "netlify" ||
     (process.env.NODE_ENV === "production" && process.env.LOCAL_DEMO !== "1")
   )
     throw Error("Database required");
@@ -35,8 +38,7 @@ function dev<T>(fn: (s: Store) => T) {
     : { wishes: {}, limits: {}, metrics: {} };
   for (const [id, row] of Object.entries(s.wishes))
     if (row.expires < Date.now()) delete s.wishes[id];
-  for (const k in s.limits)
-    if (!k.startsWith(Math.floor(Date.now() / 60000) + "-")) delete s.limits[k];
+  for (const k in s.limits) if (!k.startsWith(Math.floor(Date.now()/60000) + "-")) delete s.limits[k];
   const result = fn(s);
   writeFileSync(file, JSON.stringify(s));
   return result;
@@ -63,36 +65,49 @@ export async function save(id: string, w: Wish) {
         }),
     );
 }
-export async function moderate(id: string, remove = false) {
+export async function moderate(
+  id: string,
+  action: "report" | "remove" | "dismiss" = "report",
+) {
   if (!goodId(id)) return;
   if (sql) {
-    if (remove) await sql`delete from wm_wishes where id=${id}`;
+    if (action === "dismiss")
+      await sql`update wm_wishes set reports=0 where id=${id}`;
+    else if (action === "remove")
+      await sql`delete from wm_wishes where id=${id}`;
     else
       await sql`update wm_wishes set reports=reports+1 where id=${id} and expires>now()`;
   } else
     dev((s) => {
-      if (remove) delete s.wishes[id];
+      if (action === "dismiss" && s.wishes[id]) s.wishes[id].reports = 0;
+      else if (action === "remove") delete s.wishes[id];
       else if (s.wishes[id]) s.wishes[id].reports++;
     });
 }
 export async function limit(req: Request, key: string, max: number) {
-  const ip =
-    req.headers.get(
-      process.env.VERCEL ? "x-vercel-forwarded-for" : "x-real-ip",
-    ) || "local";
+  const ip = clientAddress(
+    req.headers,
+    process.env.WM_PROXY ||
+      (process.env.NETLIFY
+        ? "netlify"
+        : process.env.VERCEL
+          ? "vercel"
+          : "local"),
+  );
+  const minute = Math.floor(Date.now() / 60000);
   const secret = process.env.RATE_SECRET;
   if (sql && (!secret || secret.length < 32))
     throw Error("RATE_SECRET required");
   const bucket =
-    Math.floor(Date.now() / 60000) +
+    minute +
     "-" +
     createHmac("sha256", secret || "demo")
-      .update(key + ":" + ip)
+      .update(minute + ":" + key + ":" + ip)
       .digest("hex");
   const n = sql
-    ? (
-        await sql`insert into wm_limits(bucket,n) values(${bucket},1) on conflict(bucket) do update set n=wm_limits.n+1 returning n`
-      )[0].n
+    ? ((
+        await sql`insert into wm_limits(bucket,n) values(${bucket},1) on conflict(bucket) do update set n=wm_limits.n+1 where wm_limits.n<=${max} returning n`
+      )[0]?.n ?? max + 1)
     : dev((s) => (s.limits[bucket] = (s.limits[bucket] || 0) + 1));
   return n <= max;
 }

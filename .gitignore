@@ -6,3 +6,19 @@ node_modules
 *.tsbuildinfo
 *.log
 next-env.d.ts
+# Environment copies, local credentials and database exports
+*.env
+*.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.dump
+*.backup
+*.bak
+*.sql.gz
+*.sql.zip
+.pgpass
+pgpass.conf
+.netlify/
+!/.env.example

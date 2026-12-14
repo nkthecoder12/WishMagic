@@ -1,0 +1,153 @@
+{
+  "widths": [
+    320,
+    360,
+    375,
+    390,
+    414,
+    768,
+    1024,
+    1440
+  ],
+  "results": [
+    {
+      "route": "/",
+      "title": "Personalized Christmas and New Year greetings · FestMagic",
+      "canonical": "https://festmagic.netlify.app/",
+      "violations": []
+    },
+    {
+      "route": "/create",
+      "title": "Create your own magical wish · FestMagic",
+      "canonical": "https://festmagic.netlify.app/create",
+      "violations": []
+    },
+    {
+      "route": "/templates",
+      "title": "Find the right words · FestMagic",
+      "canonical": "https://festmagic.netlify.app/templates",
+      "violations": []
+    },
+    {
+      "route": "/christmas-wishes",
+      "title": "Merry Christmas wishes for 2026 · FestMagic",
+      "canonical": "https://festmagic.netlify.app/christmas-wishes",
+      "violations": []
+    },
+    {
+      "route": "/christmas-wishes-for-friends",
+      "title": "Christmas wishes for friends · FestMagic",
+      "canonical": "https://festmagic.netlify.app/christmas-wishes-for-friends",
+      "violations": []
+    },
+    {
+      "route": "/christmas-wishes-for-family",
+      "title": "Christmas wishes for family · FestMagic",
+      "canonical": "https://festmagic.netlify.app/christmas-wishes-for-family",
+      "violations": []
+    },
+    {
+      "route": "/christmas-wishes-in-tamil",
+      "title": "தமிழில் கிறிஸ்துமஸ் வாழ்த்துகள் · FestMagic",
+      "canonical": "https://festmagic.netlify.app/christmas-wishes-in-tamil",
+      "violations": []
+    },
+    {
+      "route": "/christmas-wishes-in-hindi",
+      "title": "क्रिसमस की हार्दिक शुभकामनाएँ · FestMagic",
+      "canonical": "https://festmagic.netlify.app/christmas-wishes-in-hindi",
+      "violations": []
+    },
+    {
+      "route": "/christmas-traditions",
+      "title": "Christmas traditions to make your own · FestMagic",
+      "canonical": "https://festmagic.netlify.app/christmas-traditions",
+      "violations": []
+    },
+    {
+      "route": "/new-year-wishes",
+      "title": "Happy New Year 2027 wishes · FestMagic",
+      "canonical": "https://festmagic.netlify.app/new-year-wishes",
+      "violations": []
+    },
+    {
+      "route": "/inspirational-new-year-messages",
+      "title": "A little courage for 2027 · FestMagic",
+      "canonical": "https://festmagic.netlify.app/inspirational-new-year-messages",
+      "violations": []
+    },
+    {
+      "route": "/countdown",
+      "title": "Countdown to 2027 · FestMagic",
+      "canonical": "https://festmagic.netlify.app/countdown",
+      "violations": []
+    },
+    {
+      "route": "/festivals",
+      "title": "Festival calendar for winter 2026–27 · FestMagic",
+      "canonical": "https://festmagic.netlify.app/festivals",
+      "violations": []
+    },
+    {
+      "route": "/about",
+      "title": "About FestMagic · FestMagic",
+      "canonical": "https://festmagic.netlify.app/about",
+      "violations": []
+    },
+    {
+      "route": "/contact",
+      "title": "Contact FestMagic · FestMagic",
+      "canonical": "https://festmagic.netlify.app/contact",
+      "violations": []
+    },
+    {
+      "route": "/privacy",
+      "title": "Privacy and cookie choices · FestMagic",
+      "canonical": "https://festmagic.netlify.app/privacy",
+      "violations": []
+    },
+    {
+      "route": "/terms",
+      "title": "Terms and conditions · FestMagic",
+      "canonical": "https://festmagic.netlify.app/terms",
+      "violations": []
+    },
+    {
+      "route": "/christmas",
+      "title": "Merry Christmas 2026 | Animated greetings with your name · FestMagic",
+      "canonical": "https://festmagic.netlify.app/christmas",
+      "violations": []
+    },
+    {
+      "route": "/new-year",
+      "title": "Happy New Year 2027 wishes with name and fireworks · FestMagic",
+      "canonical": "https://festmagic.netlify.app/new-year",
+      "violations": []
+    }
+  ],
+  "links": [
+    "/",
+    "/christmas",
+    "/new-year",
+    "/create",
+    "/templates",
+    "/christmas-traditions",
+    "/countdown",
+    "/festivals",
+    "/about",
+    "/contact",
+    "/privacy",
+    "/terms",
+    "/christmas-wishes",
+    "/christmas-wishes-for-friends",
+    "/christmas-wishes-for-family",
+    "/christmas-wishes-in-tamil",
+    "/christmas-wishes-in-hindi",
+    "/new-year-wishes",
+    "/inspirational-new-year-messages",
+    "mailto:festmagic.support@gmail.com",
+    "https://myadcenter.google.com/",
+    "https://policies.google.com/technologies/partner-sites"
+  ],
+  "errors": []
+}

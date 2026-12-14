@@ -4,7 +4,7 @@ export function Logo() {
   return (
     <a className="logo" href="/">
       <Sparkles fill="currentColor" />
-      Wish<span>Magic</span>
+      Fest<span>Magic</span>
     </a>
   );
 }
@@ -19,7 +19,7 @@ export function MenuButton({ id }: { id?: string }) {
       >
         <Menu />
       </button>
-      <dialog ref={dialog}>
+      <dialog ref={dialog} aria-label="Explore FestMagic">
         <button
           className="close"
           aria-label="Close"
@@ -27,7 +27,7 @@ export function MenuButton({ id }: { id?: string }) {
         >
           <X />
         </button>
-        <h2>Explore WishMagic</h2>
+        <h2>Explore FestMagic</h2>
         <nav className="links">
           {Object.entries({
             christmas: "Christmas 2026",
@@ -36,7 +36,7 @@ export function MenuButton({ id }: { id?: string }) {
             templates: "Wish library",
             "christmas-traditions": "Christmas traditions",
             countdown: "Countdown",
-            festivals: "Upcoming festivals",
+            festivals: "Festival calendar",
             about: "About",
             contact: "Contact",
             privacy: "Privacy & cookies",

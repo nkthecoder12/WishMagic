@@ -1,3 +1,5 @@
+import { publicInbox } from "../../lib/publisher";
+import { Footer } from "../Guide";
 import { notFound } from "next/navigation";
 import { pages } from "../../lib/pages";
 import {
@@ -46,7 +48,7 @@ export async function generateMetadata({ params }: Props) {
 }
 export default async function Page({ params }: Props) {
   const { slug } = await params;
-  if (validFestival(slug)) return <Experience initial={blank(slug)} />;
+  if (validFestival(slug)) return <Experience initial={blank(slug)} guide />;
   if (!Object.hasOwn(pages, slug)) notFound();
   const p = pages[slug],
     festival = p.festival || "christmas",
@@ -55,8 +57,28 @@ export default async function Page({ params }: Props) {
   const w = { ...blank(festival), lang, group: p.group || "General" };
   const examples = p.list
     ? groups.map((group) => words({ ...w, group }))
-    : [...(p.group ? [words(w)] : []), ...(p.examples || [])];
-  const email = process.env.CONTACT_EMAIL;
+    : p.examples || [];
+  const email = publicInbox(process.env.CONTACT_EMAIL);
+  const labels = {
+    en: groups,
+    ta: [
+      "அனைவருக்கும்",
+      "நண்பர்களுக்கு",
+      "குடும்பத்தினருக்கு",
+      "பெற்றோருக்கு",
+      "வாழ்க்கைத் துணைக்கு",
+      "உடன் பணிபுரிவோருக்கு",
+    ],
+    hi: [
+      "सभी के लिए",
+      "दोस्तों के लिए",
+      "परिवार के लिए",
+      "माता-पिता के लिए",
+      "जीवनसाथी के लिए",
+      "सहकर्मियों के लिए",
+    ],
+  }[lang];
+  const info = ["about", "contact", "privacy", "terms"].includes(slug);
   return (
     <>
       <Header festival={festival} />
@@ -69,6 +91,11 @@ export default async function Page({ params }: Props) {
               "@type": p.sections && examples.length ? "Article" : "WebPage",
               name: p.title,
               headline: p.title,
+              isPartOf: {
+                "@type": "WebSite",
+                name: "FestMagic",
+                url: url + "/",
+              },
               description: p.intro,
               inLanguage: lang,
               url: url + "/" + slug,
@@ -80,27 +107,31 @@ export default async function Page({ params }: Props) {
           <p>{p.intro}</p>
           {slug === "countdown" && <Countdown />}
           {examples.map((s, i) => (
-            <blockquote key={s}>
-              {s}
-              <a
-                href={
-                  "/create?festival=" +
-                  festival +
-                  "&lang=" +
-                  lang +
-                  "&group=" +
-                  (p.list ? groups[i] : w.group) +
-                  (p.list ? "" : "&wish=" + encodeURIComponent(s))
-                }
-              >
-                {lang === "ta"
-                  ? "தேர்வு செய்"
-                  : lang === "hi"
-                    ? "संदेश चुनें"
-                    : "Use this wish"}{" "}
-                →
-              </a>
-            </blockquote>
+            <div key={s}>
+              {p.list && <p className="kicker">{labels[i]}</p>}
+              <blockquote>
+                {s}
+                <a
+                  href={
+                    "/create?festival=" +
+                    festival +
+                    "&lang=" +
+                    lang +
+                    "&group=" +
+                    (p.list ? groups[i] : w.group) +
+                    "&wish=" +
+                    encodeURIComponent(s)
+                  }
+                >
+                  {lang === "ta"
+                    ? "தேர்வு செய்"
+                    : lang === "hi"
+                      ? "संदेश चुनें"
+                      : "Use this wish"}{" "}
+                  →
+                </a>
+              </blockquote>
+            </div>
           ))}
           {p.sections?.map(([h, text]) => (
             <section key={h}>
@@ -111,26 +142,77 @@ export default async function Page({ params }: Props) {
         </article>
         {slug === "privacy" && (
           <>
+            <h2>Manage optional measurement</h2>
             <Choices />
+            <a href="https://myadcenter.google.com/">Google My Ad Center</a>
             <a href="https://policies.google.com/technologies/partner-sites">
               How Google uses partner data
             </a>
           </>
         )}
-        {slug === "contact" &&
+        {["privacy", "terms", "contact"].includes(slug) &&
           (email ? (
-            <a href={"mailto:" + email}>{email}</a>
+            <>
+              <h2>
+                {slug === "privacy"
+                  ? "Privacy requests"
+                  : slug === "terms"
+                    ? "Questions about these terms"
+                    : "Email FestMagic support"}
+              </h2>
+              <a href={"mailto:" + email}>{email}</a>
+            </>
           ) : (
             <p>
-              Contact email is not configured for this installation. In-greeting
-              reports are available from the menu.
+              No public inbox is listed yet. To flag a specific greeting, open
+              its menu and choose Report this wish.
             </p>
           ))}
         {slug === "christmas-traditions" && <Ad />}
-        {["templates", "festivals"].includes(slug) ? (
+        {info ? (
+          <nav aria-label="Help and policies">
+            {["about", "contact", "privacy", "terms"]
+              .filter((k) => k !== slug)
+              .map((k) => (
+                <a href={"/" + k} key={k}>
+                  {pages[k].title}
+                </a>
+              ))}
+          </nav>
+        ) : slug === "festivals" ? (
+          <nav aria-label="Festival dates">
+            <a href="/christmas">25 December · Christmas</a>
+            <a href="/new-year">1 January · New Year</a>
+            <a href="/countdown">Check the countdown</a>
+          </nav>
+        ) : slug === "templates" ? (
           Object.values(festivals).map((v) => (
             <section key={v.id}>
               <h2>{v.name}</h2>
+              {(v.id === "christmas"
+                ? [
+                    "A cup of chai, a slice of cake and your stories. That’s my Christmas list.",
+                    "Thank you for keeping a seat for me through all the years I couldn’t come home.",
+                  ]
+                : [
+                    "A fresh notebook, a free afternoon and one idea you can’t wait to try. Happy 2027!",
+                    "Let’s pick a date for that trip we keep talking about. January is wide open.",
+                  ]
+              ).map((line) => (
+                <blockquote key={line}>
+                  {line}
+                  <a
+                    href={
+                      "/create?festival=" +
+                      v.id +
+                      "&wish=" +
+                      encodeURIComponent(line)
+                    }
+                  >
+                    Personalize this greeting →
+                  </a>
+                </blockquote>
+              ))}
               <a href={"/" + v.id}>Open {v.name} greeting →</a>
               {Object.entries(pages)
                 .filter(
@@ -139,7 +221,7 @@ export default async function Page({ params }: Props) {
                     (page.list || page.examples || page.festival),
                 )
                 .map(([key, page]) => (
-                  <a key={key} href={"/" + key}>
+                  <a key={key} lang={page.lang} href={"/" + key}>
                     {page.title}
                   </a>
                 ))}
@@ -151,25 +233,18 @@ export default async function Page({ params }: Props) {
               Open {f.name} greeting
             </a>
             <a href="/templates">Browse all wishes →</a>
+            {slug !== f.related && (
+              <a href={"/" + f.related}>{pages[f.related].title}</a>
+            )}
+            {festival === "christmas" ? (
+              <a href="/christmas-traditions">Christmas traditions</a>
+            ) : (
+              <a href="/new-year">Fireworks for 2027</a>
+            )}
           </>
         )}
       </main>
-      <footer>
-        {[
-          "create",
-          "christmas-traditions",
-          "countdown",
-          "festivals",
-          "about",
-          "contact",
-          "privacy",
-          "terms",
-        ].map((s) => (
-          <a key={s} href={"/" + s}>
-            {pages[s]?.title || "Create a wish"}
-          </a>
-        ))}
-      </footer>
+      <Footer />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { tag } from "../lib/tag";
 import type { Festival } from "../lib/festivals";
 export function enabled() {
   try {
@@ -21,17 +22,18 @@ export function track(
     body: JSON.stringify(payload),
     keepalive: true,
   }).catch(() => {});
-  if (location.pathname.startsWith("/wish/")) return;
+  if (
+    location.pathname.startsWith("/wish/") ||
+    location.pathname === "/create" ||
+    location.pathname === "/admin" ||
+    location.search
+  )
+    return;
   const ga = process.env.NEXT_PUBLIC_GA_ID;
   if (!ga || !/^G-[A-Z0-9]+$/.test(ga)) return;
-  const win = window as Window & { dataLayer?: unknown[] };
-  win.dataLayer ??= [];
-  function tag(...args: unknown[]) {
-    win.dataLayer!.push(arguments);
-  }
   const safe = {
     page_location: location.origin + "/" + festival,
-    page_title: "WishMagic",
+    page_title: "FestMagic",
     page_referrer: location.origin + "/",
   };
   if (!loaded) {

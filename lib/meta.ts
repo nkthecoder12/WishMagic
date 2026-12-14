@@ -1,5 +1,13 @@
 import { festivals, Festival } from "./festivals";
-export const url = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const configured = process.env.NEXT_PUBLIC_SITE_URL;
+export const url =
+  configured &&
+  /^https:\/\/[^/?#@]+\/?$/.test(configured) &&
+  !/^https:\/\/(localhost|127\.)/.test(configured)
+    ? new URL(configured).origin
+    : process.env.NODE_ENV === "production"
+      ? "https://festmagic.netlify.app"
+      : "http://localhost:3000";
 export function meta(
   path: string,
   title: string,
@@ -16,11 +24,11 @@ export function meta(
     },
   ];
   return {
-    title: title + " · WishMagic",
+    title: title + " · FestMagic",
     description,
     alternates: { canonical: path },
     robots: privateWish ? { index: false, follow: false } : undefined,
-    openGraph: { title, description, url: path, images, siteName: "WishMagic" },
+    openGraph: { title, description, url: path, images, siteName: "FestMagic" },
     twitter: {
       card: "summary_large_image" as const,
       title,

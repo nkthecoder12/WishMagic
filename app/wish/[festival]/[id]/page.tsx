@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props) {
   return meta(
     "/wish/" + festival + "/" + id,
     "A special wish for you",
-    "Open your personal greeting on WishMagic.",
+    "Open your personal greeting on FestMagic.",
     validFestival(festival) ? festival : "christmas",
     true,
   );

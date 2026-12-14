@@ -1,0 +1,114 @@
+input:not([type="checkbox"]),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #8198bd8f;
+  border-radius: 12px;
+  background: #0d244c;
+  color: white;
+  margin: 5px 0 12px;
+  font-size: 1rem;
+}
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+}
+label {
+  font-size: 0.94rem;
+  color: #d6e3ff;
+}
+.maker {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 6vw;
+  max-width: 1100px;
+  margin: auto;
+  padding: 2vh 5vw 9vh;
+  align-items: center;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 15px;
+}
+.preview {
+  background-size: cover;
+  background-position: center;
+  border: 1px solid #ffd97c8a;
+  padding: 36px 22px;
+  border-radius: 24px;
+  min-height: 410px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  justify-content: center;
+  overflow-wrap: anywhere;
+  font-size: 1.15rem;
+}
+.preview b {
+  margin-top: 20px;
+  color: var(--gold);
+}
+.paper {
+  margin: 3vh auto 10vh;
+  width: min(90%, 760px);
+  font-size: 1.14rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.paper h2 {
+  margin-top: 40px;
+}
+.paper p {
+  margin: 1em 0;
+}
+.paper a:not(.primary) {
+  color: var(--gold);
+  justify-content: flex-start;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.paper blockquote {
+  margin-top: 24px;
+  padding-left: 18px;
+  border-left: 2px solid var(--gold);
+}
+.paper blockquote a {
+  font-size: 0.94rem;
+}
+footer {
+  max-width: 1100px;
+  padding: 32px 5vw;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 24px;
+  border-top: 1px solid #ffffff30;
+  color: #c8d9ff;
+}
+@media (max-width: 760px) {
+  .maker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .preview {
+    min-height: 260px;
+  }
+  .fields {
+    gap: 0 8px;
+  }
+  .maker form {
+    display: contents;
+  }
+  .maker section {
+    grid-row: 6;
+  }
+  .maker {
+    gap: 10px;
+  }
+  .maker h2 {
+    margin: 0 0 12px;
+  }
+}

@@ -1,0 +1,75 @@
+import { Sparkles, Menu, X } from "lucide-react";
+import { useRef } from "react";
+export function Logo() {
+  return (
+    <a className="logo" href="/">
+      <Sparkles fill="currentColor" />
+      Wish<span>Magic</span>
+    </a>
+  );
+}
+export function MenuButton({ id }: { id?: string }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  return (
+    <>
+      <button
+        className="round"
+        aria-label="Menu"
+        onClick={() => dialog.current?.showModal()}
+      >
+        <Menu />
+      </button>
+      <dialog ref={dialog}>
+        <button
+          className="close"
+          aria-label="Close"
+          onClick={() => dialog.current?.close()}
+        >
+          <X />
+        </button>
+        <h2>Explore WishMagic</h2>
+        <nav className="links">
+          {Object.entries({
+            christmas: "Christmas 2026",
+            "new-year": "New Year 2027",
+            create: "Create a wish",
+            templates: "Wish library",
+            "christmas-traditions": "Christmas traditions",
+            countdown: "Countdown",
+            festivals: "Upcoming festivals",
+            about: "About",
+            contact: "Contact",
+            privacy: "Privacy & cookies",
+            terms: "Terms",
+          }).map(([href, name]) => (
+            <a key={href} href={"/" + href}>
+              {name}
+            </a>
+          ))}
+        </nav>
+        {id && (
+          <button
+            onClick={async (e) => {
+              const b = e.currentTarget;
+              b.disabled = true;
+              try {
+                const r = await fetch("/api/report", {
+                  method: "POST",
+                  body: JSON.stringify({ id }),
+                  headers: { "Content-Type": "application/json" },
+                });
+                if (!r.ok) throw Error();
+                b.textContent = "Reported for review";
+              } catch {
+                b.disabled = false;
+                b.textContent = "Retry report";
+              }
+            }}
+          >
+            Report this wish
+          </button>
+        )}
+      </dialog>
+    </>
+  );
+}

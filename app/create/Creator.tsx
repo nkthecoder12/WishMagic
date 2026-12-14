@@ -1,0 +1,200 @@
+"use client";
+import { useState, useEffect } from "react";
+import {
+  blank,
+  festivals,
+  groups,
+  heading,
+  languages,
+  sign,
+  validFestival,
+  Wish,
+  words,
+} from "../../lib/festivals";
+import { Logo, MenuButton } from "../Nav";
+import { track, visit } from "../metrics";
+import Share from "../Share";
+export default function Creator({ local }: { local: boolean }) {
+  const [w, set] = useState(blank()),
+    [busy, wait] = useState(false),
+    [error, err] = useState(""),
+    [path, save] = useState(""),
+    [sharing, show] = useState(false);
+  useEffect(() => {
+    const q = new URLSearchParams(location.search),
+      f = q.get("festival") || "",
+      v = blank(validFestival(f) ? f : "christmas"),
+      lang = q.get("lang"),
+      group = q.get("group");
+    v.lang = lang === "ta" || lang === "hi" ? lang : "en";
+    v.group = groups.find((g) => g === group) || "General";
+    v.message = q.get("wish")?.slice(0, 350) || "";
+    set(v);
+    visit(v.festival);
+    track("creator", v.festival);
+  }, []);
+  function update(key: keyof Wish, value: string | boolean) {
+    set({ ...w, [key]: value });
+    save("");
+    err("");
+    if (key === "lang") track("language", w.festival, String(value));
+  }
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (busy) return;
+    if (path) {
+      show(true);
+      track("share", w.festival);
+      return;
+    }
+    wait(true);
+    err("");
+    try {
+      const r = await fetch("/api/create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(w),
+      });
+      const data = await r.json();
+      if (!r.ok) {
+        err(data.error);
+        return;
+      }
+      save(data.path);
+      show(true);
+      track("created", w.festival, w.lang);
+      track("share", w.festival);
+      try {
+        if (sessionStorage.getItem("received")) {
+          track("converted", w.festival);
+          sessionStorage.removeItem("received");
+        }
+      } catch {}
+    } catch {
+      err("Could not connect. Check your connection and try again.");
+    } finally {
+      wait(false);
+    }
+  }
+  return (
+    <>
+      <header>
+        <Logo />
+        <MenuButton />
+      </header>
+      <main className="maker">
+        <form onSubmit={submit}>
+          <h2 className="text-4xl">Create your wish</h2>
+          <div className="fields">
+            {(["sender", "recipient"] as const).map((k) => (
+              <label key={k}>
+                {k === "sender" ? "Your name" : "To (optional)"}
+                <input
+                  required={k === "sender"}
+                  maxLength={48}
+                  value={w[k]}
+                  placeholder={k === "sender" ? "Your name" : "Their name"}
+                  onChange={(e) => update(k, e.target.value)}
+                />
+              </label>
+            ))}
+            {(
+              [
+                [
+                  "festival",
+                  "Festival",
+                  Object.fromEntries(
+                    Object.values(festivals).map((f) => [f.id, f.name]),
+                  ),
+                ],
+                [
+                  "group",
+                  "Relationship",
+                  Object.fromEntries(groups.map((g) => [g, g])),
+                ],
+                ["lang", "Language", languages],
+                [
+                  "theme",
+                  "Animation",
+                  { Classic: "Classic", Stardust: "Stardust" },
+                ],
+              ] as const
+            ).map(([k, label, opts]) => (
+              <label key={k}>
+                {label}
+                <select
+                  value={w[k]}
+                  onChange={(e) => update(k, e.target.value)}
+                >
+                  {Object.entries(opts).map(([v, s]) => (
+                    <option value={v} key={v}>
+                      {s}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
+          </div>
+          <label>
+            Personal message (optional)
+            <textarea
+              maxLength={350}
+              rows={3}
+              placeholder="Leave blank for the suggested wish"
+              value={w.message}
+              onChange={(e) => update("message", e.target.value)}
+            />
+          </label>
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={w.publicSender}
+              onChange={(e) => update("publicSender", e.target.checked)}
+            />
+            Show my name in social previews
+          </label>
+          <p className="my-3 text-sm text-blue-100">
+            Unlisted for 180 days. Anyone with the link can read it. Avoid
+            sensitive details.
+          </p>
+          {local && (
+            <p className="mb-3 text-amber-200">
+              Local development · Links stay on this server.
+            </p>
+          )}
+          {error && <p role="alert">{error}</p>}
+          <button className="primary w-full" disabled={busy}>
+            {busy ? "Creating…" : path ? "Share this wish" : "Create & share"}
+          </button>
+          {path && (
+            <a className="mt-4" href={path}>
+              View your wish →
+            </a>
+          )}
+        </form>
+        <section>
+          <p className="mb-3 text-center uppercase tracking-widest text-sm">
+            Live preview
+          </p>
+          <div
+            className="preview"
+            lang={w.lang}
+            style={{
+              backgroundImage:
+                "linear-gradient(#01103377,#031134bb),url(/" +
+                festivals[w.festival].background +
+                "-sm.webp)",
+            }}
+          >
+            <h2>{heading(w)}</h2>
+            <p>{words(w)}</p>
+            <b>{sign(w)}</b>
+          </div>
+        </section>
+      </main>
+      {sharing && (
+        <Share path={path} w={w} local={local} close={() => show(false)} />
+      )}
+    </>
+  );
+}

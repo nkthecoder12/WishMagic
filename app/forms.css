@@ -209,3 +209,135 @@ dialog {
     min-height: 210px;
   }
 }
+.library-shortcut,
+.create-shortcut {
+  padding: 0 14px;
+  color: var(--gold);
+  font-weight: 600;
+}
+.create-shortcut {
+  background: var(--gold);
+  color: #152140;
+  border-radius: 99px;
+}
+.create-shortcut:hover {
+  background: #ffefbc;
+  color: #152140;
+}
+.reading {
+  margin-top: 0;
+  max-width: 720px;
+}
+.reading .lead {
+  font-size: clamp(1.15rem, 2.5vw, 1.36rem);
+  color: #d7e6ff;
+}
+.reading .trail,
+.choices-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  font-size: 1rem;
+  margin-bottom: 24px;
+}
+.reading .trail {
+  border-bottom: 1px solid #ffffff30;
+  padding-bottom: 10px;
+}
+.reading blockquote,
+.reading-links a {
+  background: linear-gradient(120deg, #142d58, #0c2044);
+  border: 1px solid #8ebeff42;
+  border-radius: 16px;
+  padding: clamp(15px, 3vw, 24px);
+  margin-top: 1rem;
+}
+.reading blockquote {
+  border-inline-start: 3px solid var(--gold);
+}
+.reading blockquote a {
+  margin-top: 10px;
+  padding-bottom: 0;
+}
+.reading-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 1.75rem 0;
+}
+.paper .reading-links a {
+  margin: 0;
+  padding: 16px 18px;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+}
+.paper .reading-links a:after {
+  content: "→";
+  color: #fff;
+}
+.paper .reading-links a:hover {
+  border-color: var(--gold);
+  text-decoration: underline;
+}
+.reading h2 {
+  font-size: clamp(1.75rem, 4vw, 2.3rem);
+  line-height: 1.24;
+  margin-bottom: 0.65em;
+}
+.script-help {
+  padding: 1rem;
+  text-align: center;
+  background: #12264a;
+}
+.script-help a {
+  color: var(--gold);
+  text-decoration: underline;
+}
+@media (max-width: 600px) {
+  .reading-links {
+    grid-template-columns: 1fr;
+  }
+  .reading {
+    font-size: 1.05rem;
+  }
+  .reading .trail {
+    margin-bottom: 1rem;
+  }
+  .library-shortcut {
+    display: none;
+  }
+  .reading .primary {
+    white-space: normal;
+    text-align: center;
+    padding-inline: 14px;
+  }
+}
+@media (scripting: none) {
+  .homebar nav button,
+  .open-surprise,
+  .theatre button,
+  .stage button,
+  .rail-controls {
+    display: none;
+  }
+  .maker form > :not(h1),
+  .maker section,
+  .theatre .prop,
+  .discovery button,
+  header button,
+  .reading button {
+    display: none;
+  }
+  .theatre,
+  .stage {
+    min-height: auto;
+  }
+  .maker {
+    display: block;
+    padding-bottom: 0;
+  }
+}

@@ -148,5 +148,8 @@ export const heading = (w: Wish) =>
   "!";
 export const sign = (w: Wish) =>
   w.sender
-    ? { en: "With love, ", hi: "सप्रेम, ", ta: "அன்புடன், " }[w.lang] + w.sender
+    ? (w.group === "Colleagues"
+        ? { en: "Best wishes, ", ta: "நல்வாழ்த்துகளுடன், ", hi: "सादर, " }
+        : { en: "With love, ", hi: "सप्रेम, ", ta: "அன்புடன், " })[w.lang] +
+      w.sender
     : "";

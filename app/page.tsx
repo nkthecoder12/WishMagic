@@ -2,7 +2,7 @@ import { Guide } from "./Guide";
 import Discover from "./magic/Discover";
 import "./magic/scene.css";
 import "./discovery.css";
-import { meta } from "../lib/meta";
+import { meta, url } from "../lib/meta";
 
 export const revalidate = 3600;
 const season = () => {
@@ -21,6 +21,13 @@ export default function Home() {
   const current = season();
   return (
     <div className="lobby">
+      <link
+        rel="preload"
+        as="image"
+        media="(max-width: 700px)"
+        href="/magic/hero-mobile.webp"
+        fetchPriority="high"
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -28,7 +35,7 @@ export default function Home() {
             "@context": "https://schema.org",
             "@type": "WebSite",
             name: "FestMagic",
-            url: "https://festmagic.netlify.app/",
+            url: url + "/",
           }),
         }}
       />

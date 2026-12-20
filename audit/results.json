@@ -24,8 +24,44 @@
       "violations": []
     },
     {
+      "route": "/christmas-wishes-for-work",
+      "title": "Christmas wishes for colleagues and clients · FestMagic",
+      "canonical": "https://festmagic.netlify.app/christmas-wishes-for-work",
+      "violations": []
+    },
+    {
+      "route": "/new-year-wishes-in-tamil",
+      "title": "2027 ஆங்கிலப் புத்தாண்டு வாழ்த்துகள் · FestMagic",
+      "canonical": "https://festmagic.netlify.app/new-year-wishes-in-tamil",
+      "violations": []
+    },
+    {
+      "route": "/new-year-wishes-in-hindi",
+      "title": "नए साल 2027 की शुभकामनाएँ · FestMagic",
+      "canonical": "https://festmagic.netlify.app/new-year-wishes-in-hindi",
+      "violations": []
+    },
+    {
+      "route": "/greeting-guide",
+      "title": "How to turn a memory into a digital greeting · FestMagic",
+      "canonical": "https://festmagic.netlify.app/greeting-guide",
+      "violations": []
+    },
+    {
+      "route": "/faq",
+      "title": "Creating and sharing greetings · Help and FAQ · FestMagic",
+      "canonical": "https://festmagic.netlify.app/faq",
+      "violations": []
+    },
+    {
+      "route": "/editorial-guidelines",
+      "title": "How FestMagic creates and corrects its library · FestMagic",
+      "canonical": "https://festmagic.netlify.app/editorial-guidelines",
+      "violations": []
+    },
+    {
       "route": "/templates",
-      "title": "Find the right words · FestMagic",
+      "title": "Christmas and New Year wish library · FestMagic",
       "canonical": "https://festmagic.netlify.app/templates",
       "violations": []
     },
@@ -176,6 +212,8 @@
     "/new-year",
     "/new-year/fortune-wheel",
     "/experiences/fortune-cookie",
+    "/greeting-guide",
+    "/faq",
     "/christmas-traditions",
     "/countdown",
     "/festivals",
@@ -188,8 +226,12 @@
     "/new-year/future-self",
     "/christmas/snow-globe",
     "/experiences/stars",
+    "/christmas-wishes-for-work",
+    "/new-year-wishes-in-tamil",
+    "/new-year-wishes-in-hindi",
     "/christmas-wishes",
     "/new-year-wishes",
+    "/editorial-guidelines",
     "/christmas-wishes-for-friends",
     "/christmas-wishes-for-family",
     "/christmas-wishes-in-tamil",

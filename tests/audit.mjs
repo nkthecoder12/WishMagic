@@ -54,7 +54,7 @@ try {
     assert.equal(new URL(m[1]).origin, site);
     return new URL(m[1]).pathname;
   });
-  assert.equal(new Set(routes).size, 26);
+  assert.equal(new Set(routes).size, 32);
   assert(
     (await (await fetch(base + "/robots.txt")).text()).includes(
       site + "/sitemap.xml",
@@ -157,6 +157,7 @@ try {
         info.canonical === site + route &&
           !info.robots?.includes("noindex") &&
           info.og?.startsWith(site + "/og/") &&
+          info.structured.length > 0 &&
           info.structured.every((s) => s === site + route),
         route + " metadata " + info.canonical,
       );
@@ -181,6 +182,9 @@ try {
           "/new-year",
           "/contact",
           "/templates",
+          "/christmas-wishes-for-work",
+          "/greeting-guide",
+          "/new-year-wishes-in-tamil",
           "/privacy",
           "/create",
           "/christmas-wishes-in-tamil",

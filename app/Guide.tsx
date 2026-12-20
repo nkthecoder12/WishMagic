@@ -5,6 +5,9 @@ export function Footer() {
       <a href="/">FestMagic</a>
       <a href="/templates">Wish library</a>
       <a href="/festivals">Calendar</a>
+      <a href="/greeting-guide">Greeting guide</a>
+      <a href="/faq">Help & FAQ</a>
+      <a href="/editorial-guidelines">Editorial guidelines</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
       <a href="/privacy">Privacy & cookies</a>
@@ -84,10 +87,19 @@ export function Guide({ page }: { page: Festival | "home" | "create" }) {
             <a href="/inspirational-new-year-messages">
               Send a note of encouragement
             </a>
+            <a href="/new-year-wishes-in-tamil" lang="ta">
+              புத்தாண்டு வாழ்த்துகள்
+            </a>
+            <a href="/new-year-wishes-in-hindi" lang="hi">
+              नए साल की शुभकामनाएँ
+            </a>
             <a href="/countdown">Check midnight where you are</a>
           </>
         ) : (
           <>
+            <a href="/greeting-guide">
+              See a worked example from first draft to delivery
+            </a>
             <h2>Before you share</h2>
             <p>
               Only your name is required. Choose a language and relationship to

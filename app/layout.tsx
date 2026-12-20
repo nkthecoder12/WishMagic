@@ -29,7 +29,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           />
         ))}
       </head>
-      <body>{children}</body>
+      <body>
+        <noscript>
+          <p className="script-help">
+            You can read and copy wishes without JavaScript. To animate or save
+            a greeting, turn it on.{" "}
+            <a href="/templates">Read the wish library</a>
+          </p>
+        </noscript>
+        {children}
+      </body>
     </html>
   );
 }

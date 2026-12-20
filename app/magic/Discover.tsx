@@ -244,6 +244,18 @@ export default function Discover() {
         </section>
         <section className="paper faq">
           <h2>Festival collections</h2>
+          <div className="reading-links">
+            <a href="/greeting-guide">Write a greeting from a memory</a>
+            <a href="/christmas-wishes-for-work">
+              Christmas notes for clients and colleagues
+            </a>
+            <a href="/new-year-wishes-in-tamil" lang="ta">
+              தமிழில் புத்தாண்டு வாழ்த்துகள்
+            </a>
+            <a href="/new-year-wishes-in-hindi" lang="hi">
+              हिन्दी में नए साल की शुभकामनाएँ
+            </a>
+          </div>
           <a href="/christmas-wishes">
             Christmas wishes for family and friends
           </a>
@@ -279,6 +291,7 @@ export default function Discover() {
               words stay exactly as you wrote them.
             </p>
           </details>
+          <a href="/faq">Sharing, saving and troubleshooting help →</a>
         </section>
       </main>
     </>

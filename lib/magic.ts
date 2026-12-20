@@ -40,7 +40,7 @@ export const experiences: Record<Magic, Entry> = {
     festival: "new-year",
     collection: "New Year",
     caption: "Step through a ring of light into a sky full of fireworks.",
-    tip: "Enter the portal to see a symbolic change of year. The fireworks play when you choose. The countdown uses your own local midnight.",
+    tip: "Enter the portal to see a symbolic change of year. The fireworks play when you choose. For a timer, use the separate countdown page.",
     idea: "Start with something they achieved this year. Add one small adventure you would love to share with them next year, then leave the third wish to the stars.",
     action: [
       "Enter " + target,
@@ -79,7 +79,7 @@ export const experiences: Record<Magic, Entry> = {
     collection: "Christmas",
     caption:
       "Shake up a tiny winter village to find a name hidden in the snow.",
-    tip: "Tap the glass or swipe gently across the cabin. You can also focus the globe and press Enter. No device permissions are needed.",
+    tip: "Tap the glass or swipe gently across the cabin. You can also focus the button below the globe and press Enter. No device permissions are needed.",
     idea: "Choose one detail that says home to you, perhaps a lamp by the door or a favourite mug. Weave it into the note waiting inside the globe.",
     action: ["Tap or swipe the globe", "பனிப் பந்தைத் தொடவும்", "स्नो ग्लोब को छुएँ"],
     delay: 950,

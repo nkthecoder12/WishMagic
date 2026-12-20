@@ -78,7 +78,7 @@ export default function Creator({ local }: { local: boolean }) {
       }
       next.topic = topics(next.magic)[0];
       next.addWheel = next.magic === "portal";
-      if (suggested.current) next.message = "";
+      if (suggested.current && w.festival !== next.festival) next.message = "";
       track("selected", next.festival, next.lang, "", next.magic);
     }
     set(next);

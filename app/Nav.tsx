@@ -37,6 +37,8 @@ export function MenuButton({ id }: { id?: string }) {
             "new-year/fortune-wheel": "Spin Your Destiny",
             "experiences/fortune-cookie": "Fortune Cookie",
             templates: "Wish library",
+            "greeting-guide": "How to write a greeting",
+            faq: "Help & FAQ",
             "christmas-traditions": "Christmas traditions",
             countdown: "Countdown",
             festivals: "Festival calendar",
@@ -54,6 +56,7 @@ export function MenuButton({ id }: { id?: string }) {
           <button
             onClick={async (e) => {
               const b = e.currentTarget;
+              b.setAttribute("aria-live", "polite");
               b.disabled = true;
               try {
                 const r = await fetch("/api/report", {

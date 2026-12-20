@@ -10,7 +10,15 @@ export function Header({ festival }: { festival: Festival }) {
   return (
     <header>
       <Logo />
-      <MenuButton />
+      <div className="tools">
+        <a className="library-shortcut" href="/templates">
+          Wishes
+        </a>
+        <a className="create-shortcut" href="/create">
+          Create
+        </a>
+        <MenuButton />
+      </div>
     </header>
   );
 }

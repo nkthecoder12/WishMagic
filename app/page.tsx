@@ -1,7 +1,9 @@
 import { Guide } from "./Guide";
-import Experience from "./Experience";
+import Discover from "./magic/Discover";
+import "./magic/scene.css";
+import "./discovery.css";
 import { meta } from "../lib/meta";
-import { blank } from "../lib/festivals";
+
 export const revalidate = 3600;
 const season = () => {
   const date = new Date().toISOString().slice(5, 10);
@@ -11,14 +13,14 @@ export function generateMetadata() {
   return meta(
     "/",
     "Personalized Christmas and New Year greetings",
-    "Open an animated Christmas gift or watch New Year fireworks. Create a free greeting with a name and share it by link.",
+    "Create an interactive Christmas delivery, a New Year portal or a tiny fortune. Personalize, preview and share a free surprise by link.",
     season(),
   );
 }
 export default function Home() {
   const current = season();
   return (
-    <>
+    <div className="lobby">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -39,8 +41,8 @@ export default function Home() {
           href="/fonts/great-vibes-400.woff2"
         />
       )}
-      <Experience initial={blank(current)} />
+      <Discover />
       <Guide page="home" />
-    </>
+    </div>
   );
 }

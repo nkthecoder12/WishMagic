@@ -1,3 +1,11 @@
+# Interactive surprises · local review · 15 December 2026
+
+The same random identifier, expiry mechanism and moderated write path serve both formats. The API checks experience, festival and topic combinations. Public result parameters select predefined content only. Possession of a greeting link grants access, so treat the full URL as private even though pages are noindex.
+
+Event payloads use strict allowlists and at most 18 samples per batch. The database groups increments in one statement. Counts are approximate and user-submitted. Never use them for payouts. Temporary PostgreSQL testing covered restricted permissions, TLS, new records and shared Netlify-mode quotas. No live credentials or database were used. Existing password rotation and production role status cannot be confirmed locally.
+
+---
+
 # FestMagic defensive security review
 14 December 2026 · Local source and isolated tests. No production submissions, probing, database access or configuration changes.
 

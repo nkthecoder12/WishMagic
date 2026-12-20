@@ -1,3 +1,9 @@
+# Interactive surprises · local review · 15 December 2026
+
+Local regression coverage now includes the seven interactive pages alongside the original 19 sitemap URLs. The head, seller file, legal contact and disabled placements passed local verification. No account review, production check or new score is implied. The dated assessment below remains historical.
+
+---
+
 # FestMagic AdSense readiness assessment
 14 December 2026 · https://festmagic.netlify.app · **NOT READY**
 

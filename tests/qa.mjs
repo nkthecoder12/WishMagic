@@ -84,7 +84,7 @@ try {
       p.url(),
     );
   await p.goto("/");
-  await p.locator(".stage").waitFor();
+  await p.locator(".showcase").waitFor();
   await p.goto("/christmas");
   await p.locator(".hero").waitFor();
   await p.waitForTimeout(1600);

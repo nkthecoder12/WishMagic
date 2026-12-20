@@ -1,3 +1,56 @@
+# FestMagic interactive release candidate · 15 December 2026
+
+**Ready for local product review.** All seven surprises run on the existing link and storage model. The local baseline was ce17acf. This work is uncommitted. No push, deployment, production database change, third-party account action or paid service activation took place. Earlier reports below describe earlier builds.
+
+## Implementation and compatibility
+
+See [README](README.md) for the seven paths, architecture and extension steps. [Desktop](audit/magic/home.png), [phone](audit/after/home.png) and [scene captures](audit/magic) show the new designs. Built-in artwork prompts are in [ART](ART.md).
+
+| Area | Files |
+| --- | --- |
+| New public pages, discovery and interaction | app/[slug]/[experience]/page.tsx, app/discovery.css, app/magic/{Discover,Preview,Scene,Wheel}.tsx, app/magic/scene.css, lib/magic.ts, lib/messages.ts, public/magic/*.webp |
+| Existing UI and routing | app/page.tsx, app/Nav.tsx, app/style.css, app/forms.css, app/create/Creator.tsx, app/Share.tsx, app/sitemap.ts, app/og/[festival]/route.tsx, app/wish/[festival]/[id]/page.tsx and new error.tsx, next.config.mjs |
+| Data and privacy | lib/festivals.ts, lib/pages.ts, lib/store.ts, app/Editorial.tsx, app/metrics.ts, app/api/[action]/route.ts, app/admin/Dashboard.tsx |
+| Tests and evidence | package.json, new tests/magic.mjs and tests/fallback.mjs, updated tests/{audit,qa,postgres,safety}.mjs, audit/{after,qa,magic}, audit/results.json and Lighthouse records |
+| Documentation | README, ART, CHECKLIST, TEST_REPORT, SECURITY_AUDIT, ADSENSE_AUDIT, ADSENSE_CHECKLIST, ADSENSE_SETUP_GUIDE and CHANGELOG_ADSENSE |
+
+POST /api/create accepts optional validated experience settings in the same JSON payload. POST /api/event accepts a legacy event or 1–18 allowlisted samples. The dashboard counts starts, completions, creator steps, replies and share initiations. No new database migration, dependency or environment variable. Existing records without a recognized experience use the classic renderer. Tests use synthetic records only.
+
+## Executed locally
+
+| Command | Observed result |
+| --- | --- |
+| npm run build, npm run typecheck, npm run lint | Passed on Next 16.5.1. 34 build outputs. Zero lint warnings. |
+| npm run test:unit | 9/9 passed, including all wheel positions, invalid combinations, moderation and simulated CMP states. Node emitted a module-type detection warning while loading TypeScript in tests. |
+| npm test | Passed classic greeting retrieval, controls, rendering fallback, clipboard, QR, image downloads, moderation, limits and validation. Throttled classic Christmas sample recorded 2.316 s LCP, 0.0096 CLS and 48 ms maximum observed event duration. |
+| npm run test:magic | Passed every public scene and personalized link, replay, duplicate spin guard, alignment, shared result restoration, portal bonus, swipe, keyboard, reduced motion, mixed-script preview and reply. New record tests include long unbroken text at 320 px. |
+| node tests/fallback.mjs | Seven 1200 × 630 social PNG responses. All scenes reachable with WebP blocked and worker, audio and native share APIs unavailable. Copy and download controls available separately. Interrupted creation retained the name. A separate normal-network Santa square PNG download completed in Chrome. |
+| npm run test:audit | [26 pages](audit/results.json), zero recorded errors. Chrome layout checks at 320, 360, 375, 390, 414, 430, 768, 1024 and 1440 px. Automated axe checks on initial pages. Verified canonical links, sitemap, robots, branding, contact, disabled ads and local metadata. |
+| node tests/postgres.mjs | Disposable TLS cluster passed role, permissions, record, grouped event counts, reporting, expiry, removal and shared quotas across two Netlify-mode workers. |
+| node scripts/check-secrets.mjs --test and node scripts/check-secrets.mjs | Guard fixtures and local pattern check passed. No claim about production secrets or previous credential rotation. |
+
+Chrome exposed an overlapping glow on the preview button, off-center stars, repeating scene backgrounds and carousel measurement issues. Fixed the hit area and visual layers, corrected the scroll test and reran the suites. The final mobile image optimization followed the crawl. Verified the smaller asset in the running production build and refreshed the phone capture.
+
+## Simulated mobile homepage
+
+Lighthouse 13.8.0 on loopback. [Previous saved sample](audit/lighthouse-pre-upgrade.json) scored 65 with LCP 2.29 s, TBT 6061 ms and 503,949 bytes. The [first redesign sample](audit/magic/initial.json) transferred 663,077 bytes. Reducing the mobile hero to 56,662 bytes saved about 52 KB. The richer home still transfers more than the previous site. Script transfer fell from 160,480 to 153,254 bytes.
+
+| Final run | Performance | LCP | TBT | CLS |
+| --- | ---: | ---: | ---: | ---: |
+| [1](audit/magic/mobile-1.json) | 66 | 2.914 s | 2293 ms | 0.00018 |
+| [2](audit/magic/mobile-2.json) | 91 | 2.214 s | 345 ms | 0.00018 |
+| [3](audit/magic/mobile-3.json) | 85 | 2.425 s | 507 ms | 0.00018 |
+
+Median performance 85. All three recorded 100 accessibility and 100 SEO and transferred 610,629 bytes. LCP met 2.5 seconds twice. Blocking varied significantly, including a long unattributed browser task. These samples cannot establish a production improvement or field INP. Automated checks cannot certify accessibility.
+
+## Remaining review in order
+
+1. Run the local preview as described in README. Review text, pacing, sound, reading order and reply behavior with fictional data. Some navigation remains English. Confirm sharing and downloads with Android Chrome, iOS Safari and messaging webviews on a trusted test setup. Device profiles in desktop Chrome do not test real Safari or delivery to external services.
+2. Review the change list and [security notes](SECURITY_AUDIT.md). Confirm any previously exposed password has been rotated. No schema work is required for this update. Keep ad approval off and analytics deferred. Local server HTML contains ca-pub-5461470148973779 and the exact seller entry is present in ads.txt. GOOGLE_SITE_VERIFICATION wiring is unchanged but the token was absent locally. No live Google review or CMP publication was performed.
+3. Only after separate authorization follow the [release sequence and rollback](ADSENSE_SETUP_GUIDE.md). Check both verification tags, real legacy and new links, social previews, consent, quotas and field performance on the deployed version. Restore the previously successful Netlify deploy if critical checks fail. Preserve the database.
+
+---
+
 # Test report · FestMagic · 14 December 2026
 
 ## FestMagic follow-up · 14 December 2026

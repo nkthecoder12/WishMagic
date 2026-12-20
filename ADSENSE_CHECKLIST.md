@@ -1,3 +1,12 @@
+# Interactive surprises · local review · 15 December 2026
+
+- [x] Verify the server-rendered AdSense account and seller entry locally.
+- [ ] Confirm the Search Console tag on the deployed build. The existing GOOGLE_SITE_VERIFICATION integration is unchanged. No token was present in the local build.
+- [x] Check public experience canonical tags, headings, structured data and sitemap exclusion of private links. No ad scripts or units in the disabled build.
+- [ ] After a separately authorized release, confirm the deployed source, crawler access, seller file and consent configuration. Keep ads off on interactive and private pages.
+
+---
+
 # Review checklist · 14 December 2026
 
 Status refers to the audited code and available evidence. PASS for a local check does not imply a production deployment. The scoring method is in [ADSENSE_AUDIT.md](ADSENSE_AUDIT.md).

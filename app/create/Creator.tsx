@@ -14,8 +14,22 @@ import {
 import { Logo, MenuButton } from "../Nav";
 import { track, visit } from "../metrics";
 import dynamic from "next/dynamic";
+import {
+  experiences,
+  ids,
+  isMagic,
+  topics,
+  accepts,
+  target,
+} from "../../lib/magic";
+import { textFor, headlines } from "../../lib/messages";
+import { localize } from "../../lib/magic";
+const Preview = dynamic(() => import("../magic/Preview"), {
+  loading: () => <p role="status">Opening preview…</p>,
+});
 const Share = dynamic(() => import("../Share"));
 export default function Creator({ local }: { local: boolean }) {
+  const [demo, preview] = useState(false);
   const suggested = useRef(false);
   const [w, set] = useState(blank()),
     [busy, wait] = useState(false),
@@ -28,19 +42,46 @@ export default function Creator({ local }: { local: boolean }) {
       v = blank(validFestival(f) ? f : "christmas"),
       lang = q.get("lang"),
       group = q.get("group");
+    const magic = q.get("experience");
+    if (isMagic(magic)) {
+      v.magic = magic;
+      v.festival = experiences[magic].festival;
+      v.topic = topics(magic)[0];
+      v.general = magic === "cookie" || magic === "stars";
+      v.addWheel = magic === "portal";
+    }
     v.lang = lang === "ta" || lang === "hi" ? lang : "en";
     v.group = groups.find((g) => g === group) || "General";
     v.message = q.get("wish")?.slice(0, 350) || "";
     suggested.current = !!v.message;
     set(v);
     visit(v.festival);
-    track("creator", v.festival);
+    track("creator", v.festival, v.lang, "", v.magic);
   }, []);
   function update(key: keyof Wish, value: string | boolean) {
     if (key === "message") suggested.current = false;
     const reset =
       suggested.current && ["lang", "festival", "group"].includes(key);
-    set({ ...w, ...(reset ? { message: "" } : {}), [key]: value });
+    const next = { ...w, ...(reset ? { message: "" } : {}), [key]: value };
+    if (key === "magic" || key === "festival") {
+      if (key === "magic") {
+        next.magic = isMagic(value) ? value : undefined;
+        if (next.magic) next.festival = experiences[next.magic].festival;
+        next.general = next.magic === "cookie" || next.magic === "stars";
+      } else {
+        if (value === "general") {
+          next.festival = "new-year";
+          next.general = true;
+        } else next.general = false;
+        if (next.magic && !accepts(next.magic, next.festival))
+          next.magic = next.festival === "christmas" ? "santa" : "portal";
+      }
+      next.topic = topics(next.magic)[0];
+      next.addWheel = next.magic === "portal";
+      if (suggested.current) next.message = "";
+      track("selected", next.festival, next.lang, "", next.magic);
+    }
+    set(next);
     save("");
     err("");
     if (key === "lang") track("language", w.festival, String(value));
@@ -50,7 +91,7 @@ export default function Creator({ local }: { local: boolean }) {
     if (busy) return;
     if (path) {
       show(true);
-      track("share", w.festival);
+      track("share", w.festival, w.lang, "", w.magic);
       return;
     }
     wait(true);
@@ -68,8 +109,10 @@ export default function Creator({ local }: { local: boolean }) {
       }
       save(data.path);
       show(true);
-      track("created", w.festival, w.lang);
-      track("share", w.festival);
+      track("created", w.festival, w.lang, "", w.magic);
+      if (new URLSearchParams(location.search).get("reply") === "1")
+        track("reply", w.festival, w.lang, "", w.magic);
+      track("share", w.festival, w.lang, "", w.magic);
       try {
         if (sessionStorage.getItem("received")) {
           track("converted", w.festival);
@@ -93,6 +136,21 @@ export default function Creator({ local }: { local: boolean }) {
       <main className="maker">
         <form onSubmit={submit}>
           <h1 className="creator-title">Create your wish</h1>
+          <label>
+            Experience
+            <select
+              disabled={busy}
+              value={w.magic || ""}
+              onChange={(e) => update("magic", e.target.value)}
+            >
+              <option value="">Classic greeting</option>
+              {ids.map((id) => (
+                <option key={id} value={id}>
+                  {experiences[id].name}
+                </option>
+              ))}
+            </select>
+          </label>
           <div className="fields">
             {(["sender", "recipient"] as const).map((k) => (
               <label key={k}>
@@ -128,22 +186,41 @@ export default function Creator({ local }: { local: boolean }) {
                   { Classic: "Classic", Stardust: "Stardust" },
                 ],
               ] as const
-            ).map(([k, label, opts]) => (
-              <label key={k}>
-                {label}
-                <select
-                  disabled={busy}
-                  value={w[k]}
-                  onChange={(e) => update(k, e.target.value)}
-                >
-                  {Object.entries(opts).map(([v, s]) => (
-                    <option value={v} key={v}>
-                      {s}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ))}
+            ).map(([k, label, opts]) =>
+              k === "festival" && w.magic === "cookie" ? null : k === "group" &&
+                topics(w.magic).length ? (
+                <label key="topic">
+                  Message category
+                  <select
+                    disabled={busy}
+                    value={w.topic}
+                    onChange={(e) => update("topic", e.target.value)}
+                  >
+                    {topics(w.magic).map((v) => (
+                      <option key={v}>{v}</option>
+                    ))}
+                  </select>
+                </label>
+              ) : k === "group" && w.general ? null : (
+                <label key={k}>
+                  {label}
+                  <select
+                    disabled={busy}
+                    value={k === "festival" && w.general ? "general" : w[k]}
+                    onChange={(e) => update(k, e.target.value)}
+                  >
+                    {k === "festival" && w.magic === "stars" && (
+                      <option value="general">Any occasion</option>
+                    )}
+                    {Object.entries(opts).map(([v, s]) => (
+                      <option value={v} key={v}>
+                        {s}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ),
+            )}
           </div>
           <label>
             Personal message (optional)
@@ -156,6 +233,28 @@ export default function Creator({ local }: { local: boolean }) {
               onChange={(e) => update("message", e.target.value)}
             />
           </label>
+          {w.magic && (
+            <label className="flex items-center gap-2 py-2">
+              <input
+                type="checkbox"
+                disabled={busy}
+                checked={w.chime !== false}
+                onChange={(e) => update("chime", e.target.checked)}
+              />
+              Include a chime if the recipient turns on music
+            </label>
+          )}
+          {w.magic === "portal" && (
+            <label className="flex items-center gap-2 py-2">
+              <input
+                type="checkbox"
+                disabled={busy}
+                checked={!!w.addWheel}
+                onChange={(e) => update("addWheel", e.target.checked)}
+              />
+              Offer a {target} fortune after the reveal
+            </label>
+          )}
           <label className="flex items-center gap-2">
             <input
               type="checkbox"
@@ -198,12 +297,39 @@ export default function Creator({ local }: { local: boolean }) {
                 "-sm.webp)",
             }}
           >
-            <h2>{heading(w)}</h2>
-            <p>{words(w)}</p>
+            {w.magic && (
+              <div className="magic-tag">{experiences[w.magic].name}</div>
+            )}
+            <h2>
+              {w.magic === "letter" ||
+              w.magic === "wheel" ||
+              w.magic === "cookie" ||
+              w.general
+                ? localize(
+                    w.lang,
+                    headlines[
+                      w.general && w.magic !== "cookie"
+                        ? "general"
+                        : (w.magic as "letter" | "cookie" | "wheel")
+                    ],
+                  ) + (w.recipient ? ", " + w.recipient : "")
+                : heading(w)}
+            </h2>
+            <p>{textFor(w, words(w))}</p>
             <b>{sign(w)}</b>
           </div>
+          {w.magic && (
+            <button
+              className="secondary w-full mt-3"
+              type="button"
+              onClick={() => preview(true)}
+            >
+              Play preview
+            </button>
+          )}
         </section>
       </main>
+      {demo && <Preview w={w} close={() => preview(false)} />}
       {sharing && (
         <Share path={path} w={w} local={local} close={() => show(false)} />
       )}

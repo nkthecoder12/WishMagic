@@ -73,6 +73,13 @@ The code uses Google’s own AdSense-delivered CMP and the Google Funding Choice
 
 Before any future advertising release, verify the published message and Google’s current requirements, test the integration in a controlled preview with ad delivery blocked, and review CSP vendor domains and consent withdrawal. A published dashboard message alone does not prove it displays. Keep the production flag off until approval and these controls are verified. See [Google’s setup instructions](https://support.google.com/adsense/answer/10960768), [JavaScript API](https://developers.google.com/funding-choices/fc-api-docs) and [certified CMP requirements](https://support.google.com/adsense/answer/13554116).
 
+## Local candidate · 15 December 2026
+
+1. Review the local build and the device checks in TEST_REPORT.md. No new SQL or environment setup is required. Earlier database hardening instructions are for installations that still need them. Never rerun a production migration as part of this release.
+2. After separate release approval, review the diff on main, verify the existing remote and run the commands below. Keep ads disabled, analytics deferred and verification intact.
+3. Verify the deployed revision, the original URLs and an older private link. Check a newly created surprise, its preview and reply, all seven public pages, share sheets, sitemap, ads.txt and both verification tags. Confirm that no ads load on the scenes.
+4. If a regression appears, restore the previous successful Netlify deploy from Deploys. Pause automatic publishing if necessary. With authorization revert the release commit in Git, test and publish the revert to realign main. Preserve database rows. Pre-upgrade code can lose scene-specific presentation on new links, so test a post-upgrade record as well. The local starting revision was ce17acf. Confirm the actual previous live deploy in Netlify.
+
 ## 4. Owner-authorized release only
 
 The existing Git remote and site paths stay unchanged. Use Node 24 and a reviewed checkout. Pre-commit and pre-push checks are enabled in this checkout. In a fresh Windows checkout first inspect the hook files and run git config --local core.hooksPath .githooks. Only use the following after authorizing release. Keep local environment files and private backups out of the upload.
@@ -80,12 +87,11 @@ The existing Git remote and site paths stay unchanged. Use Node 24 and a reviewe
 ```powershell
 git status --short
 node scripts/check-secrets.mjs
-git add -- .gitignore .env.example .githooks scripts README.md RESEARCH.md app lib db/002.sql tests public/fonts package.json package-lock.json next.config.mjs eslint.config.mjs audit ADSENSE_AUDIT.md ADSENSE_CHECKLIST.md SECURITY_AUDIT.md TEST_REPORT.md ADSENSE_SETUP_GUIDE.md CHANGELOG_ADSENSE.md
-git update-index --chmod=+x .githooks/pre-commit .githooks/pre-push
+git add -- README.md ART.md CHECKLIST.md app lib tests public/magic package.json next.config.mjs audit ADSENSE_AUDIT.md ADSENSE_CHECKLIST.md SECURITY_AUDIT.md TEST_REPORT.md ADSENSE_SETUP_GUIDE.md CHANGELOG_ADSENSE.md
 node scripts/check-secrets.mjs --index
 git diff --cached --stat
 git diff --cached --check
-git commit -m "Release FestMagic branding, publisher verification and security updates"
+git commit -m "Add seven FestMagic experiences and shared creation, discovery and sharing"
 git push origin main
 ```
 

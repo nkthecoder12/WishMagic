@@ -1,6 +1,31 @@
 # FestMagic
 
-A mobile-first Christmas 2026 and New Year 2027 greeting site. The greeting opens immediately, with optional music, a gift reveal, a local-time countdown and free link or image sharing. See [screenshots](screenshots), [research and licenses](RESEARCH.md), [art prompts](ART.md) and [QA results](CHECKLIST.md).
+A mobile-first Christmas 2026 and New Year 2027 greeting site. Classic greetings open immediately, with optional music, a gift reveal, a local-time countdown and free link or image sharing. See [screenshots](screenshots), [research and licenses](RESEARCH.md), [art prompts](ART.md) and [QA results](CHECKLIST.md).
+
+## Interactive surprises · 15 December 2026
+
+Try a public experience directly or choose **Personalize this surprise**. The creator plays the real scene in a modal before saving. Share a greeting using the generated private link. A reply opens the editor without putting names or messages into the URL.
+
+| Experience | Public route | Interaction |
+| --- | --- | --- |
+| Santa's Secret Delivery | /christmas/santa-surprise | Watch the sleigh, open the parcel or skip straight to the greeting |
+| Portal to 2027 | /new-year/portal | Enter a symbolic new year, reveal three wishes and optionally spin |
+| Spin Your Destiny | /new-year/fortune-wheel | Spin for one of 24 entertainment prompts across eight segments |
+| Message From Your Future Self | /new-year/future-self | Open a fictional letter from one of seven categories |
+| Magical Snow Globe | /christmas/snow-globe | Swipe horizontally or activate the button |
+| Wish Among the Stars | /experiences/stars | Gather stars to reveal a name and message |
+| Magical Fortune Cookie | /experiences/fortune-cookie | Crack a cookie and share one of twelve original notes |
+
+### How it fits together
+
+- lib/magic.ts defines paths, compatible festivals, topics, the target year and timing. lib/messages.ts holds English, Tamil and Hindi content. Site navigation and some controls remain in English. Update target for a new portal season and review classic festival dates and editorial copy separately.
+- app/magic/Discover.tsx renders discovery. app/[slug]/[experience]/page.tsx statically generates the public pages with canonical metadata and WebPage markup. The sitemap includes them. Result query values are bounded indexes into public text. Social cards omit private messages and recipients. The existing sender opt-in still applies.
+- app/magic/Scene.tsx runs the optional intro and arrival, waits for input, reveals the greeting and offers replay. Rendering uses CSS, app/Effects.tsx and a user-initiated soundtrack. The clock pauses when hidden and cleans up on unmount. Reduced motion bypasses transitions. A button works independently of decorative image loading. Wheel.tsx draws the pointer and segments. Preview.tsx hosts the same controller without recording scene events.
+- app/create/Creator.tsx, app/Share.tsx and the existing API serve both formats. Optional magic, topic, general, chime and addWheel fields fit the existing JSON record. Old records without magic use app/Experience.tsx. No new dependency, SQL migration or environment variable is needed.
+- Opted-in event batches contain event, festival, language, coarse source and optional experience. The admin dashboard compares event totals, including repeat visits. It cannot identify unique people or confirm that a message arrived. Share clicks and download requests are separate. Batches can be lost on exit. An isolated page view can wait in session storage for another event.
+- To add a scene, register an ID and route, define allowed topics and translated content, implement the interaction in Scene and scene.css, add optimized artwork and update social rendering and tests. Verify the API rejects invalid pairings. Keep personalized and interactive routes free of ad placements.
+
+Review [test evidence](TEST_REPORT.md), [captures](audit/magic) and the [release and rollback guide](ADSENSE_SETUP_GUIDE.md) before considering production.
 
 ## Release status
 
@@ -20,6 +45,8 @@ Open http://127.0.0.1:3000. Without DATABASE_URL the development server uses .lo
 ```powershell
 npm run build
 npm test
+npm run test:magic
+npm run test:audit
 node tests/postgres.mjs
 ```
 
@@ -27,7 +54,7 @@ The browser test starts its own production server on 127.0.0.1 port 3187 with di
 
 ## Current Netlify deployment
 
-Use [the Netlify setup guide](ADSENSE_SETUP_GUIDE.md) for festmagic.netlify.app. Keep analytics deferred and ads disabled while review is pending. The Netlify functions environment uses WM_PROXY=netlify. Keep the existing Search Console token. Read [the security audit](SECURITY_AUDIT.md) before applying db/002.sql for the runtime role. Leave secrets out of .env.example. Run npm run lint, npm run test:unit, npm run build, npm run typecheck, npm test and npm run test:audit sequentially. The browser suites share a disposable local data file. Use node tests/performance.mjs for a separate Lighthouse run. Reports and captures are under audit/.
+Use [the Netlify setup guide](ADSENSE_SETUP_GUIDE.md) for festmagic.netlify.app. Keep analytics deferred and ads disabled while review is pending. The Netlify functions environment uses WM_PROXY=netlify. Keep the existing Search Console token. Read [the security audit](SECURITY_AUDIT.md) before applying db/002.sql for the runtime role. Leave secrets out of .env.example. Run npm run lint, npm run test:unit, npm run build, npm run typecheck, npm test, npm run test:magic and npm run test:audit sequentially. The browser suites share a disposable local data file. Use node tests/performance.mjs for a separate Lighthouse run. Reports and captures are under audit/.
 
 ## Optional alternative deployment with Supabase and Vercel
 
@@ -58,7 +85,7 @@ Names are limited to 48 UTF-16 code units, messages to 350 and JSON requests to 
 
 ## Architecture and extension
 
-Next App Router renders the static editorial collection from lib/pages.ts and app/[slug]/page.tsx. The homepage revalidates hourly and highlights New Year from Dec 26 through January, Christmas otherwise. The campaign dates are fixed for this launch. app/Experience.tsx orchestrates scene states. app/Effects.tsx draws adaptive particles and synthesizes sound. GSAP controls the entrance, CSS controls gesture layers and Motion opens the lazy share dialog. Canvas downloads use browser typography and Intl.Segmenter. Preview images use Next ImageResponse, Sharp and local fonts. All four art assets and optimized variants reside in public.
+Next App Router renders the static editorial collection from lib/pages.ts and app/[slug]/page.tsx. The homepage revalidates hourly and uses New Year sharing metadata from Dec 26 through January, Christmas otherwise. The campaign dates are fixed for this launch. app/Experience.tsx orchestrates scene states. app/Effects.tsx draws adaptive particles and synthesizes sound. GSAP controls the entrance, CSS controls gesture layers and Motion opens the lazy share dialog. Canvas downloads use browser typography and Intl.Segmenter. Preview images use Next ImageResponse, Sharp and local fonts. Art assets and optimized variants reside in public.
 
 Add a festival to lib/festivals.ts with dates, localized headings, templates in group order, scene, colors, type, timings, artwork, effects and related slug. Add licensed WebP files and a small variant. Register the ID in the API validator, add editorial pages, and adjust season selection. For a new scene type add its interaction and layout in Experience, effects in Effects, and its social layout in app/og. Current Christmas and New Year scenes use specific artwork geometry, so a different character needs its own hand pivot and gift position. Rebuild and check all widths, language selection, expiry, social previews, accessibility and the sharing flow.
 

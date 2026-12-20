@@ -204,7 +204,17 @@ try {
     ).status,
     200,
   );
+  const batch = {
+    event: "complete",
+    festival: "christmas",
+    language: "ta",
+    source: "",
+    magic: "globe",
+  };
+  assert.equal((await post("event", [batch, batch])).status, 200);
+  assert.equal((await post("create", { ...w, magic: "globe" })).status, 200);
   const stats = await (await post("admin", {})).json();
+  assert.equal(stats.counts["complete|christmas|ta||globe"], 2);
   assert.equal(stats.reports[0].id, id);
   assert.equal(stats.counts["created|christmas|hi|"], 1);
   assert.equal((await fetch(origin + "/og/christmas?id=" + id)).status, 200);

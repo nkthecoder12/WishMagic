@@ -1,3 +1,4 @@
+import { experiences, isMagic, Magic, accepts } from "../../../lib/magic";
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { festivals, validFestival } from "../../../lib/festivals";
@@ -22,6 +23,9 @@ export async function GET(
   if (!validFestival(festival)) return new Response(null, { status: 404 });
   const f = festivals[festival],
     id = new URL(req.url).searchParams.get("id");
+  const candidate = new URL(req.url).searchParams.get("experience");
+  let variant: Magic | undefined =
+    isMagic(candidate) && accepts(candidate, festival) ? candidate : undefined;
   if (id !== null) {
     if (!goodId(id)) return new Response(null, { status: 404 });
     try {
@@ -33,18 +37,20 @@ export async function GET(
       const w = await getWish(id);
       if (!w || w.festival !== festival)
         return new Response(null, { status: 404 });
-      if (w.publicSender) return await render(f, w.sender);
+      variant = w.magic;
+      if (w.publicSender) return await render(f, w.sender, variant);
     } catch {
       return new Response(null, { status: 503 });
     }
   }
   try {
-    if (!generic.has(festival))
+    const key = festival + (variant || "");
+    if (!generic.has(key))
       generic.set(
-        festival,
-        render(f, "").then((r) => r.arrayBuffer()),
+        key,
+        render(f, "", variant).then((r) => r.arrayBuffer()),
       );
-    return new Response(await generic.get(festival), {
+    return new Response(await generic.get(key), {
       headers: {
         "Content-Type": "image/png",
         "Cache-Control": id ? "private, no-store" : "public, max-age=86400",
@@ -52,17 +58,24 @@ export async function GET(
       },
     });
   } catch {
-    generic.delete(festival);
+    generic.delete(festival + (variant || ""));
     return new Response(null, { status: 503 });
   }
 }
 async function render(
   f: (typeof festivals)[keyof typeof festivals],
   sender: string,
+  variant?: Magic,
 ) {
   const [bg, santa] = await Promise.all([
-    image(f.background),
-    f.character ? image(f.character) : null,
+    image(
+      variant === "santa"
+        ? "magic/hero-mid"
+        : variant && ["portal", "globe", "letter"].includes(variant)
+          ? "magic/" + variant
+          : f.background,
+    ),
+    !variant && f.character ? image(f.character) : null,
   ]);
   const fonts = await Promise.all(
     ["en", "ta", "hi"].map(async (name) => ({
@@ -94,7 +107,7 @@ async function render(
           display: "flex",
           width: "100%",
           height: "100%",
-          background: "#00092866",
+          background: variant ? "#0009289c" : "#00092866",
         }}
       />
       <div
@@ -109,13 +122,13 @@ async function render(
         <div style={{ fontSize: 36 }}>FestMagic</div>
         <div
           style={{
-            fontSize: 112,
+            fontSize: variant ? 84 : 112,
             color: "#ffdc85",
             lineHeight: 1.08,
             marginTop: 30,
           }}
         >
-          {f.headline.en}
+          {variant ? experiences[variant].name : f.headline.en}
         </div>
         {sender && (
           <div

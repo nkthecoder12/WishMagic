@@ -1,3 +1,4 @@
+import { ids, settingsFit } from "../../../lib/magic";
 import { z } from "zod";
 import { randomBytes, timingSafeEqual, createHash } from "node:crypto";
 import { groups } from "../../../lib/festivals";
@@ -12,19 +13,39 @@ import {
 import { acceptable } from "../../../lib/safety";
 const field = (n: number) => z.string().trim().max(n).refine(acceptable);
 const festival = z.enum(["christmas", "new-year"]);
-const wish = z.strictObject({
-  sender: field(48).refine((s) => /[\p{L}\p{N}]/u.test(s)),
-  recipient: field(48),
-  message: field(350),
-  festival,
-  lang: z.enum(["en", "hi", "ta"]),
-  theme: z.enum(["Classic", "Stardust"]),
-  group: z.enum(groups),
-  publicSender: z.boolean(),
-});
+const wish = z
+  .strictObject({
+    sender: field(48).refine((s) => /[\p{L}\p{N}]/u.test(s)),
+    recipient: field(48),
+    message: field(350),
+    festival,
+    lang: z.enum(["en", "hi", "ta"]),
+    theme: z.enum(["Classic", "Stardust"]),
+    group: z.enum(groups),
+    publicSender: z.boolean(),
+    magic: z.enum(ids).optional(),
+    topic: z.string().max(40).optional(),
+    general: z.boolean().optional(),
+    chime: z.boolean().optional(),
+    addWheel: z.boolean().optional(),
+  })
+  .refine(
+    (w) =>
+      settingsFit(w) &&
+      (!w.addWheel ||
+        w.magic === "portal" ||
+        (!w.magic && w.festival === "new-year")),
+  );
 const event = z.strictObject({
   festival,
+  magic: z.enum(ids).optional(),
   event: z.enum([
+    "selected",
+    "portal",
+    "fortune",
+    "letter",
+    "replay",
+    "reply",
     "page_view",
     "start",
     "santa",
@@ -140,10 +161,22 @@ export async function POST(
       await moderate(data.id);
     }
     if (action === "event") {
-      const result = event.safeParse(data);
+      const result = z
+        .union([event, z.array(event).min(1).max(18)])
+        .safeParse(data);
       if (!result.success) return fail("Invalid event");
-      const v = result.data;
-      await count([v.event, v.festival, v.language, v.source].join("|"));
+      const items = Array.isArray(result.data) ? result.data : [result.data];
+      await count(
+        items.map((v) =>
+          [
+            v.event,
+            v.festival,
+            v.language,
+            v.source,
+            ...(v.magic ? [v.magic] : []),
+          ].join("|"),
+        ),
+      );
     }
     return Response.json({ ok: true });
   } catch {

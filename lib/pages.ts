@@ -249,7 +249,7 @@ export const pages: Record<string, Page> = {
       ],
       [
         "Your measurement choice",
-        "Optional measurement is off by default. This browser saves your choice in local storage until changed or cleared. With permission a session flag in this tab helps count when a recipient creates a greeting. First-party totals include actions, festival, language and broad referral category. Reports use a 90-day window. The cleanup job removes older totals. These events exclude names, wish identifiers and message text.",
+        "Optional measurement is off by default. This browser saves your choice in local storage until changed or cleared. With permission a session flag in this tab helps count when a recipient creates a greeting. With consent, this tab can also hold one pending view so actions can be counted together. First-party totals include actions, festival, experience type, language and broad referral category. Reports use a 90-day window. The cleanup job removes older totals. These events exclude names, wish identifiers and message text.",
       ],
       [
         "Analytics and cookies",

@@ -28,7 +28,7 @@ const errors = [],
   links = new Set(),
   titles = new Set(),
   descriptions = new Set();
-const widths = [320, 360, 375, 390, 414, 768, 1024, 1440];
+const widths = [320, 360, 375, 390, 414, 430, 768, 1024, 1440];
 const check = (ok, why) => {
   if (!ok) errors.push(why);
 };
@@ -54,7 +54,7 @@ try {
     assert.equal(new URL(m[1]).origin, site);
     return new URL(m[1]).pathname;
   });
-  assert.equal(new Set(routes).size, 19);
+  assert.equal(new Set(routes).size, 26);
   assert(
     (await (await fetch(base + "/robots.txt")).text()).includes(
       site + "/sitemap.xml",
@@ -207,7 +207,17 @@ try {
           ]
             .filter((e) => e.getClientRects().length)
             .map((e) => [e, e.getBoundingClientRect()]);
-          for (const [el, rect] of boxes) {
+          for (const [el, measured] of boxes) {
+            let rect = measured;
+            const rail = el.closest(".rail");
+            if (rail) {
+              const bounds = rail.getBoundingClientRect();
+              rail.scrollLeft += measured.left - bounds.left - 5;
+              rect = el.getBoundingClientRect();
+              if (rect.left < bounds.left - 1 || rect.right > bounds.right + 1)
+                problems.push("card cannot scroll fully into view");
+              rail.scrollLeft = 0;
+            }
             if (
               rect.left < -1 ||
               rect.right > innerWidth + 1 ||
@@ -224,7 +234,10 @@ try {
                 Math.min(r.bottom, t.bottom) - Math.max(r.top, t.top) > 3
               )
                 problems.push(
-                  "overlap " + el.className + " " + other.className,
+                  "overlap " +
+                    el.innerText.slice(0, 12) +
+                    " " +
+                    other.innerText.slice(0, 12),
                 );
             }
           return problems;
@@ -245,7 +258,7 @@ try {
   console.log("Crawled", results.length);
   for (const l of links)
     if (l.startsWith("/"))
-      check(routes.includes(l.split("?")[0]), "bad link " + l);
+      check(routes.includes(l.split(/[?#]/)[0]), "bad link " + l);
   for (const profile of ["Pixel 7", "iPhone 13"]) {
     const m = await b.newPage({
       ...devices[profile],

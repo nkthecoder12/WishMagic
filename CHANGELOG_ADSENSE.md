@@ -1,3 +1,9 @@
+# Interactive surprises · local review · 15 December 2026
+
+Added seven public experiences, shared preview and personalized links, responsive discovery artwork, generic social previews and consent-based aggregate event batches. Preserved the existing ad gate, seller declaration, verification and editorial content. Updated the privacy disclosure. No additional schema, package or service subscription. The previous entry below describes a separate release.
+
+---
+
 # Local AdSense candidate · 14 December 2026
 
 Based on 0f4b4a7. Changes are unstaged. No GitHub push, production deployment, live database update, billing action, test message or Google account action.

@@ -168,3 +168,44 @@ dialog {
     padding-inline: 7px;
   }
 }
+.demo-screen {
+  border: 0;
+  border-radius: 0;
+  max-width: none;
+  max-height: 100dvh;
+  width: 100%;
+  height: 100dvh;
+  padding: 0;
+  background: #030922;
+}
+.magic-tag {
+  color: #fff1c9;
+  margin-bottom: 14px;
+  letter-spacing: 0.05em;
+}
+.maker label select {
+  max-width: 100%;
+}
+.maker form,
+.fields label {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .maker section {
+    grid-row: auto;
+  }
+  .maker form {
+    display: flex;
+    flex-direction: column;
+  }
+  .maker section {
+    order: -1;
+  }
+  .maker:has(.magic-tag) .preview {
+    min-height: 155px;
+    padding: 20px;
+  }
+  .maker .preview {
+    min-height: 210px;
+  }
+}

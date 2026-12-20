@@ -103,3 +103,38 @@ test("Google CMP fails closed on missing, refused, stale or restricted choices",
   ])
     assert.equal(adPermission({ ...accepted, ...change }, true), false);
 });
+import {
+  ids,
+  experiences,
+  settingsFit,
+  validResult,
+  wheelAngle,
+  closing,
+  choose,
+} from "../lib/magic.ts";
+test("seven unique canonical routes, legacy compatibility, restricted combinations", () => {
+  assert.equal(new Set(ids.map((id) => experiences[id].path)).size, 7);
+  assert(settingsFit({ festival: "christmas" }));
+  assert(!settingsFit({ festival: "new-year", magic: "santa" }));
+  assert(settingsFit({ festival: "christmas", magic: "stars" }));
+  assert(
+    !settingsFit({ festival: "new-year", magic: "letter", topic: "malformed" }),
+  );
+});
+test("every slice aligns with the pointer and repeat spins change the note", () => {
+  for (let i = 0; i < 24; i++) {
+    assert.equal(closing(wheelAngle(i % 8)), i % 8);
+    assert.equal(validResult("wheel", String(i)), i);
+    assert.notEqual(
+      choose("wheel", undefined, i, () => i / 24),
+      i,
+    );
+  }
+  assert.equal(validResult("cookie", "12"), undefined);
+  assert.equal(validResult("stars", "3"), undefined);
+  assert.equal(validResult("wheel", "-1"), undefined);
+  assert.equal(
+    choose("cookie", "Friendship", undefined, () => 0.35),
+    4,
+  );
+});

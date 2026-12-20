@@ -30,9 +30,12 @@ export function MenuButton({ id }: { id?: string }) {
         <h2>Explore FestMagic</h2>
         <nav className="links">
           {Object.entries({
+            "": "Explore all experiences",
             christmas: "Christmas 2026",
             "new-year": "New Year 2027",
             create: "Create a wish",
+            "new-year/fortune-wheel": "Spin Your Destiny",
+            "experiences/fortune-cookie": "Fortune Cookie",
             templates: "Wish library",
             "christmas-traditions": "Christmas traditions",
             countdown: "Countdown",

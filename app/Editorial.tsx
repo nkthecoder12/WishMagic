@@ -24,7 +24,10 @@ export function Choices() {
       onClick={() => {
         try {
           localStorage.setItem("metrics", on ? "no" : "yes");
-          if (on) sessionStorage.removeItem("received");
+          if (on) {
+            sessionStorage.removeItem("received");
+            sessionStorage.removeItem("waitingView");
+          }
         } catch {
           window.alert(
             "Storage is unavailable. Optional analytics needs a saved preference.",

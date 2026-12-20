@@ -1,3 +1,4 @@
+import type { Magic } from "./magic";
 export const languages = { en: "English", ta: "தமிழ்", hi: "हिन्दी" };
 export const groups = [
   "General",
@@ -17,6 +18,11 @@ export type Wish = {
   group: (typeof groups)[number];
   theme: "Classic" | "Stardust";
   publicSender: boolean;
+  magic?: Magic;
+  topic?: string;
+  general?: boolean;
+  chime?: boolean;
+  addWheel?: boolean;
 };
 const base = {
   languages,

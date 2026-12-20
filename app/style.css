@@ -750,7 +750,3 @@ h2 {
     transform: translateY(12px);
   }
 }
-.guide {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 560px;
-}

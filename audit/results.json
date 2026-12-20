@@ -5,6 +5,7 @@
     375,
     390,
     414,
+    430,
     768,
     1024,
     1440
@@ -123,14 +124,58 @@
       "title": "Happy New Year 2027 wishes with name and fireworks · FestMagic",
       "canonical": "https://festmagic.netlify.app/new-year",
       "violations": []
+    },
+    {
+      "route": "/christmas/santa-surprise",
+      "title": "Santa’s Secret Delivery · Interactive surprise · FestMagic",
+      "canonical": "https://festmagic.netlify.app/christmas/santa-surprise",
+      "violations": []
+    },
+    {
+      "route": "/new-year/portal",
+      "title": "Portal to 2027 · Interactive surprise · FestMagic",
+      "canonical": "https://festmagic.netlify.app/new-year/portal",
+      "violations": []
+    },
+    {
+      "route": "/new-year/fortune-wheel",
+      "title": "Spin Your Destiny · Interactive surprise · FestMagic",
+      "canonical": "https://festmagic.netlify.app/new-year/fortune-wheel",
+      "violations": []
+    },
+    {
+      "route": "/new-year/future-self",
+      "title": "Message From Your Future Self · Interactive surprise · FestMagic",
+      "canonical": "https://festmagic.netlify.app/new-year/future-self",
+      "violations": []
+    },
+    {
+      "route": "/christmas/snow-globe",
+      "title": "Magical Snow Globe · Interactive surprise · FestMagic",
+      "canonical": "https://festmagic.netlify.app/christmas/snow-globe",
+      "violations": []
+    },
+    {
+      "route": "/experiences/stars",
+      "title": "Wish Among the Stars · Interactive surprise · FestMagic",
+      "canonical": "https://festmagic.netlify.app/experiences/stars",
+      "violations": []
+    },
+    {
+      "route": "/experiences/fortune-cookie",
+      "title": "Fortune Cookie · Interactive surprise · FestMagic",
+      "canonical": "https://festmagic.netlify.app/experiences/fortune-cookie",
+      "violations": []
     }
   ],
   "links": [
     "/",
+    "/templates",
+    "/create",
     "/christmas",
     "/new-year",
-    "/create",
-    "/templates",
+    "/new-year/fortune-wheel",
+    "/experiences/fortune-cookie",
     "/christmas-traditions",
     "/countdown",
     "/festivals",
@@ -138,16 +183,22 @@
     "/contact",
     "/privacy",
     "/terms",
+    "/christmas/santa-surprise",
+    "/new-year/portal",
+    "/new-year/future-self",
+    "/christmas/snow-globe",
+    "/experiences/stars",
     "/christmas-wishes",
+    "/new-year-wishes",
     "/christmas-wishes-for-friends",
     "/christmas-wishes-for-family",
     "/christmas-wishes-in-tamil",
     "/christmas-wishes-in-hindi",
-    "/new-year-wishes",
     "/inspirational-new-year-messages",
     "mailto:festmagic.support@gmail.com",
     "https://myadcenter.google.com/",
-    "https://policies.google.com/technologies/partner-sites"
+    "https://policies.google.com/technologies/partner-sites",
+    "/#discover"
   ],
   "errors": []
 }

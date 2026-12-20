@@ -1,3 +1,12 @@
+# Interactive surprises · local review · 15 December 2026
+
+- [x] Open all seven experiences and personalized records in Chrome, including reduced motion and multilingual messages.
+- [x] Verify classic links, QR, clipboard, PNG downloads, validation, moderation and local PostgreSQL quotas.
+- [x] Block WebP, audio, native sharing and workers in a fallback test. Interrupt creation and retain input.
+- [ ] Review on physical Android and iPhone devices and in messaging webviews before authorizing release. See [evidence](TEST_REPORT.md).
+
+---
+
 - [x] Repository and research
 - [x] Scene direction and assets
 - [x] Christmas and New Year

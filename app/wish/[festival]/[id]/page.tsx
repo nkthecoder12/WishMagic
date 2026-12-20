@@ -1,3 +1,5 @@
+import { isMagic } from "../../../../lib/magic";
+import Scene from "../../../magic/Scene";
 import { notFound } from "next/navigation";
 import { meta } from "../../../../lib/meta";
 import { validFestival } from "../../../../lib/festivals";
@@ -23,6 +25,7 @@ export default async function Page({ params, searchParams }: Props) {
   if (!validFestival(festival)) notFound();
   const w = await getWish(id);
   if (!w || w.festival !== festival) notFound();
+  if (isMagic(w.magic)) return <Scene wish={w} id={id} local={local} />;
   const { scene } = await searchParams;
   return (
     <Experience

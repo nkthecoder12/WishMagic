@@ -38,7 +38,8 @@ function dev<T>(fn: (s: Store) => T) {
     : { wishes: {}, limits: {}, metrics: {} };
   for (const [id, row] of Object.entries(s.wishes))
     if (row.expires < Date.now()) delete s.wishes[id];
-  for (const k in s.limits) if (!k.startsWith(Math.floor(Date.now()/60000) + "-")) delete s.limits[k];
+  for (const k in s.limits)
+    if (!k.startsWith(Math.floor(Date.now() / 60000) + "-")) delete s.limits[k];
   const result = fn(s);
   writeFileSync(file, JSON.stringify(s));
   return result;
@@ -111,10 +112,14 @@ export async function limit(req: Request, key: string, max: number) {
     : dev((s) => (s.limits[bucket] = (s.limits[bucket] || 0) + 1));
   return n <= max;
 }
-export async function count(metric: string) {
+export async function count(metrics: string[]) {
   if (sql)
-    await sql`insert into wm_counts(metric) values(${metric}) on conflict(day,metric) do update set n=wm_counts.n+1`;
-  else dev((s) => (s.metrics[metric] = (s.metrics[metric] || 0) + 1));
+    await sql`insert into wm_counts(metric,n) select value,count(*) from jsonb_array_elements_text(${sql.json(metrics)}::jsonb) group by value order by value on conflict(day,metric) do update set n=wm_counts.n+excluded.n`;
+  else
+    dev((s) => {
+      for (const metric of metrics)
+        s.metrics[metric] = (s.metrics[metric] || 0) + 1;
+    });
 }
 export async function stats() {
   if (!sql)

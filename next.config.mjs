@@ -2,7 +2,11 @@ export default {
   poweredByHeader: false,
   devIndicators: false,
   outputFileTracingIncludes: {
-    "/og/*": ["./public/*.webp", "./public/fonts/*.woff"],
+    "/og/*": [
+      "./public/*.webp",
+      "./public/magic/*.webp",
+      "./public/fonts/*.woff",
+    ],
   },
   async headers() {
     const production = process.env.NODE_ENV === "production";

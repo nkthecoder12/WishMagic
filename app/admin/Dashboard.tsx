@@ -87,6 +87,7 @@ export default function Dashboard() {
           </p>
           {Object.entries({
             "Creation per creator visit": rate("created", "creator"),
+            "Completions per start": rate("complete", "start"),
             "Share clicks per start": rate("share", "start"),
             "Recipient to creator": rate("converted", "recipient_open"),
             "Views per greeting": rate("recipient_open", "created", false),
@@ -112,6 +113,22 @@ export default function Dashboard() {
                   </div>
                 ))}
             </section>
+          ))}
+          <h2>Experience starts</h2>
+          {[
+            ...new Set(
+              counts
+                .filter(([k]) => k.startsWith("start|"))
+                .map(([k]) => k.split("|")[4])
+                .filter(Boolean),
+            ),
+          ].map((id) => (
+            <p key={id}>
+              {id} ·{" "}
+              {counts
+                .filter(([k]) => k.startsWith("start|") && k.endsWith("|" + id))
+                .reduce((a, [, n]) => a + n, 0)}
+            </p>
           ))}
           <details>
             <summary>All event counts</summary>
